@@ -9,6 +9,19 @@
 </head>
 <body>
 <main>
+  <nav class="links" aria-label="Language">
+    <a class="button soft" href="#ja">日本語</a>
+    <a class="button soft" href="#en">English</a>
+    <a class="button soft" href="#zh-Hans">简体中文</a>
+    <a class="button soft" href="#zh-Hant">繁體中文</a>
+    <a class="button soft" href="#ko">한국어</a>
+    <a class="button soft" href="#es">Español</a>
+    <a class="button soft" href="#fr">Français</a>
+    <a class="button soft" href="#de">Deutsch</a>
+    <a class="button soft" href="#pt">Português</a>
+  </nav>
+
+  <article id="ja">
   <header class="top">
     <h1>プライバシーポリシー</h1>
     <p class="lead">SQUISH LAB（iPhone アプリ）</p>
@@ -47,9 +60,14 @@
   <section>
     <h2>広告（Google AdMob）</h2>
     <p>動画広告が再生されるのは、ガチャを追加で引くボタンや、チケットをためる動画ボタンを自分で押したときだけです。再生を選ばなくても、同意の状態に応じて広告を事前に読み込むことがあります。</p>
-    <p>Google は、IP アドレス（おおまかな地域の推定を含む）、端末などの識別子、アプリの操作、広告の表示や操作、クラッシュ・動作の診断情報などを、広告の配信や測定、分析に使うことがあります。</p>
-    <p>iOS では、広告のために Apple のトラッキング許可（App Tracking Transparency）を求めることがあります。許可された場合、端末 ID（広告 ID を含む）、広告データ、アプリの操作、おおまかな位置情報を、広告の配信や測定のために他社のアプリやウェブサイトをまたぐトラッキングに使うことがあります。これらのデータを SQUISH LAB のユーザーの身元には紐づけません。拒否した場合やトラッキングが制限されている場合でもアプリは利用でき、広告を配信できる場合は非パーソナライズ広告をリクエストします。許可は iOS の「設定」→「プライバシーとセキュリティ」→「トラッキング」で変更できます。</p>
-    <p>必要な場合には Google の同意画面を表示します。同意設定を変更できる場合は、アプリの設定に「広告の同意の設定」が表示されます。</p>
+    <p>起動するたびに、Google の同意確認（User Messaging Platform）が、同意が必要な地域かどうかを調べます。このとき Google は、IP アドレスから推定したおおまかな地域、同意画面の操作や動作の情報を扱います。必要な地域では同意画面を表示します。</p>
+    <p>広告を読み込むとき、Google は、IP アドレス（おおまかな地域の推定を含む）、端末などの識別子、アプリの操作、広告の表示や操作、クラッシュ・動作の診断情報などを、広告の配信や測定、分析、不正の防止に使うことがあります。</p>
+    <p>iOS では、Google の同意確認の後、スクイーズを押して離したとき、または動画ボタンを押して広告の準備をやり直すときに、Apple のトラッキング許可（App Tracking Transparency）をまだ回答していなければお聞きします。広告は、Google がリクエストを許し、この回答が決まってから読み込みます。回答によって次のように変わります。どちらの場合もアプリのすべての機能を使えます。</p>
+    <ul>
+      <li><strong>許可した場合</strong>: 広告 ID（IDFA）を含む端末の識別子、広告データ、アプリの操作、おおまかな位置情報を、あなたに合った広告の配信や測定のために、他社のアプリやウェブサイトをまたぐトラッキングに使うことがあります。</li>
+      <li><strong>許可しない場合・制限されている場合</strong>: 広告 ID（IDFA）は使わず、パーソナライズしない広告をリクエストします。この場合も、IP アドレス、広告 ID 以外の端末の識別子、広告の表示や操作、診断情報などは、広告の配信・表示回数の調整・測定・不正の防止のために Google に送られます。</li>
+    </ul>
+    <p>許可は iOS の「設定」→「プライバシーとセキュリティ」→「トラッキング」で変更できます。同意の設定を変更できる地域では、アプリの設定に「広告の同意の設定」が表示されます。</p>
     <p>Google による情報の取り扱いは、
       <a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>
       をご覧ください。</p>
@@ -59,7 +77,7 @@
     <h2>利用状況の分析（Firebase Analytics）</h2>
     <p>アプリの改善のため、Google の Firebase Analytics で利用状況を集計します。アプリから記録するのは、ショップを開いたこと、購入品を受け取ったこと（品目・通貨・金額）、動画広告を最後まで見たこと（どのボタンからか）、先行販売のページを見たことです。</p>
     <p>このほか Firebase Analytics は、アプリごとにランダムに作られる ID（アプリインスタンス ID）、初回起動・起動回数・利用時間・アプリ内課金の記録などの基本的な操作、端末の機種・OS・言語・アプリのバージョン、IP アドレスから推定したおおまかな地域（国・地域）を自動で集計します。</p>
-    <p>招待コード、交換の識別子、購入の取引 ID、名前、メールアドレス、作品の内容は Firebase Analytics に送りません。Firebase Analytics は広告 ID（IDFA）と端末のベンダー識別子（IDFV）を送らない設定です。画面の自動計測は使わず、集計結果をトラッキング、広告の配信、オーディエンス連携、パーソナライズには使いません。</p>
+    <p>招待コード、交換の識別子、購入の取引 ID、名前、メールアドレス、作品の内容は Firebase Analytics に送りません。Firebase Analytics は広告 ID（IDFA）と端末のベンダー識別子（IDFV）を送らない設定です。画面の自動計測は使わず、集計結果をトラッキング、広告の配信、オーディエンス連携、パーソナライズには使いません。Apple のトラッキング許可の回答がどちらでも、Firebase Analytics が集める内容は同じです。</p>
     <p>同意が必要な地域（EEA・英国・スイスなど）では、Google の同意画面で許可されるまで Firebase Analytics を起動せず、何も送りません。アプリの設定の「広告の同意の設定」で同意を取り消すと、その後の収集を止めます。</p>
     <p>Google による情報の取り扱いは、<a href="https://firebase.google.com/support/privacy?hl=ja">Firebase のプライバシーとセキュリティ</a>をご覧ください。</p>
   </section>
@@ -98,13 +116,839 @@
   <section>
     <h2>このポリシーの変更</h2>
     <p>内容を変える時は、このページでお知らせします。</p>
-    <p class="muted">制定日: 2026 年 10 月 8 日／改定日: 2026 年 12 月 3 日（広告のトラッキング、Firebase Analytics、固定テーマセットの説明を更新）</p>
+    <p class="muted">制定日: 2026 年 10 月 8 日／改定日: 2026 年 12 月 10 日（トラッキング許可の回答による違いの説明を更新）</p>
   </section>
 
   <section>
     <h2>お問い合わせ</h2>
     <p>お問い合わせ: <a href="mailto:cannappworks@gmail.com?subject=SQUISH%20LAB">cannappworks@gmail.com</a></p>
   </section>
+
+  </article>
+
+  <article id="en" lang="en">
+  <header class="top">
+    <h1>Privacy Policy</h1>
+    <p class="lead">SQUISH LAB (iPhone app)</p>
+  </header>
+
+  <section>
+    <h2>What information we use</h2>
+    <p>There is no account registration. The trading and invite features do not require your name, email address or access to your contacts.
+      Your everyday play progress is saved on your device. We use servers on Cloudflare for trading and invites, Google AdMob for video ads, and Google Firebase Analytics to compile usage statistics.</p>
+  </section>
+
+  <section>
+    <h2>Trade Board</h2>
+    <p>The app creates a random value to tell users apart and sends it to the server for authentication. The server database stores a one-way converted identifier (hash), not the original value.</p>
+    <ul>
+      <li>We store the items offered and wanted, the offer’s ID number, time and status, the code (if you set one), completed trades, records of receipt, and preset thank-you stamps. For “Surprise me” and “Any flavor OK” offers, we also store information about items you already have and therefore cannot receive.</li>
+      <li>To prevent a traded item from being received twice, we store an identifier of the save data used for the trade. To prevent abuse, we also store information about Apple App Attest keys (such as the public key) and the number of actions per day.</li>
+      <li>The list of items you can offer and want, sent when you search for offers, is used to pick candidates; the list in this search request is not itself stored in the database.</li>
+    </ul>
+    <p>Public offers are also shown to other users. Offers with a code are shown to people who search with the same code. There is no feature for sending freely written text or images to a trading partner.</p>
+  </section>
+
+  <section>
+    <h2>Invite friends</h2>
+    <p>We store the 8-digit invite code, the identifiers of the person who invited and the person who entered the code, how the code has been used, and the number of entry attempts. This is to deliver invite rewards and to prevent duplicate claims and mischief. Your device’s contacts are not sent.</p>
+    <p>Because communication goes through Cloudflare, Cloudflare may handle connection information such as IP addresses.
+      The app also gets the server time to determine the daily free allowance. Trading and invite identifiers are not attached to this time request.</p>
+  </section>
+
+  <section>
+    <h2>Server retention periods and deletion</h2>
+    <p>Trade offers expire after 14 days. Withdrawn and expired offers are deleted progressively once 30 days have passed since their status was updated.
+      Records such as completed trades and invite code use are not deleted automatically, even if you delete the app, so that results can be checked and abuse prevented. To ask about checking or deleting information stored on the server, contact us at the address below. Please do not send the secret value used for authentication.</p>
+  </section>
+
+  <section>
+    <h2>Advertising (Google AdMob)</h2>
+    <p>Video ads play only when you yourself press the button for an extra gacha draw or the video button for collecting tickets. Even if you do not choose to play one, ads may be loaded in advance depending on your consent status.</p>
+    <p>Each time the app starts, Google’s consent check (User Messaging Platform) looks up whether you are in a region where consent is required. In doing so, Google handles your approximate region estimated from your IP address, and information about interactions with the consent screen and its operation. In regions where consent is required, a consent screen is shown.</p>
+    <p>When ads are loaded, Google may use your IP address (including the approximate region estimated from it), device and other identifiers, app interactions, ad views and interactions, crash and performance diagnostics and similar information for ad delivery and measurement, analytics and fraud prevention.</p>
+    <p>On iOS, after Google’s consent check, when you press and release a squishy, or when you press a video button to prepare an ad again, we ask for Apple’s tracking permission (App Tracking Transparency) if you have not yet answered it. Ads are loaded only after Google allows the request and this answer has been decided. What changes depends on your answer, as follows. Either way, you can use all of the app’s features.</p>
+    <ul>
+      <li><strong>If you allow</strong>: device identifiers including the advertising ID (IDFA), advertising data, app interactions and approximate location may be used for tracking across other companies’ apps and websites, to deliver and measure ads suited to you.</li>
+      <li><strong>If you do not allow, or tracking is restricted</strong>: the advertising ID (IDFA) is not used and non-personalized ads are requested. Even in this case, IP address, device identifiers other than the advertising ID, ad views and interactions, diagnostics and similar information are sent to Google for ad delivery, frequency capping, measurement and fraud prevention.</li>
+    </ul>
+    <p>You can change the permission in iOS Settings → Privacy &amp; Security → Tracking. In regions where you can change your consent settings, “Ad consent settings” appears in the app’s settings.</p>
+    <p>For how Google handles information, see
+      <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use our services</a>.</p>
+  </section>
+
+  <section>
+    <h2>Usage analytics (Firebase Analytics)</h2>
+    <p>To improve the app, we compile usage statistics with Google’s Firebase Analytics. The events the app itself records are: opening the shop, receiving a purchased item (item, currency and amount), watching a video ad to the end (and from which button), and viewing the early-sale page.</p>
+    <p>In addition, Firebase Analytics automatically collects a randomly generated per-app ID (app instance ID); basic activity such as first launch, number of launches, usage time and records of in-app purchases; device model, OS, language and app version; and the approximate region (country or region) estimated from the IP address.</p>
+    <p>We do not send invite codes, trading identifiers, purchase transaction IDs, names, email addresses or the contents of your creations to Firebase Analytics. Firebase Analytics is set not to send the advertising ID (IDFA) or the device’s identifier for vendors (IDFV). Automatic screen tracking is not used, and the results are not used for tracking, ad delivery, audience linking or personalization. What Firebase Analytics collects is the same whichever way you answer Apple’s tracking permission.</p>
+    <p>In regions where consent is required (such as the EEA, the UK and Switzerland), Firebase Analytics is not started and nothing is sent until you allow it on Google’s consent screen. If you withdraw consent via “Ad consent settings” in the app’s settings, collection stops from then on.</p>
+    <p>For how Google handles information, see <a href="https://firebase.google.com/support/privacy?hl=en">Privacy and Security in Firebase</a>.</p>
+  </section>
+
+  <section>
+    <h2>What is saved on your device</h2>
+    <p>The following are saved on your device. Information needed for trading and invites is handled on the server as described above.</p>
+    <ul>
+      <li>The squishies you made (shape, flavor, face, glitter and name) and your collection</li>
+      <li>Gacha results and the number of tickets and shards you have</li>
+      <li>Settings such as sound and vibration</li>
+    </ul>
+    <p>The authentication value for trading and invites is saved in the iOS Keychain and may remain even if you delete the app. This app has no feature for syncing play progress to a cloud of its own.</p>
+  </section>
+
+  <section>
+    <h2>In-app purchases</h2>
+    <p>Purchases of tickets, the Starter Pack, seasonal sets and the Midnight Snack Tray are made through Apple’s App Store, and Apple processes your payment information. Transaction information needed to deliver your purchase is processed within the app.
+      The developer never receives payment information such as credit card details.
+      For how Apple handles information, see <a href="https://www.apple.com/legal/privacy/en-ww/">Apple’s Privacy Policy</a>.</p>
+  </section>
+
+  <section>
+    <h2>Sharing</h2>
+    <p>Pressing “Share” opens the iPhone share sheet. You choose the people or services with whom you share squishy images, invite codes and so on.
+      Shared content is handled under the terms of the app or service you choose. Where you share is not sent to SQUISH LAB’s servers.</p>
+  </section>
+
+  <section>
+    <h2>Use by children</h2>
+    <p>Trading, invites, advertising and usage analytics handle data as described above.
+      Ad content is capped at G (general audiences) in Google AdMob.
+      In-app purchases can be restricted with Screen Time or Ask to Buy on iPhone.</p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p>If we change the content, we will announce it on this page.</p>
+    <p class="muted">Established: October 8, 2026 / Revised: December 10, 2026 (updated the explanation of how your answer to the tracking permission changes things)</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Contact: <a href="mailto:cannappworks@gmail.com?subject=SQUISH%20LAB">cannappworks@gmail.com</a></p>
+  </section>
+  </article>
+
+  <article id="zh-Hans" lang="zh-Hans">
+  <header class="top">
+    <h1>隐私政策</h1>
+    <p class="lead">SQUISH LAB（iPhone 应用）</p>
+  </header>
+
+  <section>
+    <h2>使用哪些信息</h2>
+    <p>无需注册账号。交换和邀请功能不需要您的姓名、电子邮件地址，也不需要访问通讯录。
+      日常游玩进度保存在设备上。交换和邀请使用 Cloudflare 上的服务器，视频广告使用 Google AdMob，使用情况统计使用 Google Firebase Analytics。</p>
+  </section>
+
+  <section>
+    <h2>交换布告栏</h2>
+    <p>应用会生成一个随机值用于区分用户，并发送到服务器用于身份验证。服务器数据库保存的不是原始值，而是经单向转换的标识符（哈希值）。</p>
+    <ul>
+      <li>保存拿出的物品和想要的物品、募集的识别编号、时间和状态、暗号（如已设置）、达成的交换、领取记录以及固定样式的感谢印章。对于“帮我选”“不同口味也行”的募集，还会保存您已经拥有、因而无法领取的物品信息。</li>
+      <li>为防止重复领取交换到的物品，保存用于交换的存档数据标识符。为防止作弊，还保存 Apple App Attest 密钥的信息（公钥等）和每日操作次数。</li>
+      <li>搜索募集时发送的“能拿出的物品”和“想要的物品”列表用于筛选候选，该搜索请求中的列表本身不会保存到数据库。</li>
+    </ul>
+    <p>公开的募集也会显示给其他用户。设置了暗号的募集会显示给用相同暗号搜索的人。没有向交换对象发送自由书写的文字或图片的功能。</p>
+  </section>
+
+  <section>
+    <h2>邀请朋友</h2>
+    <p>保存 8 位邀请码、邀请方和输入方的标识符、邀请码的使用状况和输入次数。目的是发放邀请奖励，并防止重复领取和恶作剧。不会发送设备中的通讯录。</p>
+    <p>由于通信使用 Cloudflare，Cloudflare 可能会处理 IP 地址等通信信息。
+      应用还会获取服务器时间，用于判断每日免费次数。获取时间时不会附带交换和邀请的标识符。</p>
+  </section>
+
+  <section>
+    <h2>服务器上的保存期限与删除</h2>
+    <p>交换募集在 14 天后过期。撤回的募集和过期的募集，自状态更新起超过 30 天后会陆续删除。
+      达成的交换、邀请码的使用记录等，为了确认结果和防止作弊，即使删除应用也不会自动删除。如需查询或删除服务器上保存的信息，请通过下方联系方式与我们联系。请不要发送用于身份验证的秘密值。</p>
+  </section>
+
+  <section>
+    <h2>广告（Google AdMob）</h2>
+    <p>仅当您自己按下追加抽扭蛋的按钮，或用于攒券的视频按钮时，才会播放视频广告。即使您未选择播放，应用也可能根据同意状态预先加载广告。</p>
+    <p>每次启动时，Google 的同意确认（User Messaging Platform）会查询您是否处于需要同意的地区。此时 Google 会处理根据 IP 地址推测的大致地区，以及同意画面的操作和运行信息。在需要的地区会显示同意画面。</p>
+    <p>加载广告时，Google 可能将 IP 地址（包括据此推测的大致地区）、设备等标识符、应用内操作、广告的展示和操作、崩溃与性能诊断信息等用于广告投放和效果衡量、分析以及防止作弊。</p>
+    <p>在 iOS 上，经过 Google 的同意确认后，当您按下并松开捏捏乐时，或按下视频按钮重新准备广告时，如果您尚未回答 Apple 的跟踪许可（App Tracking Transparency），应用会向您询问。广告只在 Google 允许发出请求且该回答已确定之后加载。根据您的回答会有如下不同。无论哪种情况，都可以使用应用的全部功能。</p>
+    <ul>
+      <li><strong>允许时</strong>：包括广告标识符（IDFA）在内的设备标识符、广告数据、应用内操作和大致位置信息，可能用于跨其他公司的应用和网站进行跟踪，以便投放和衡量适合您的广告。</li>
+      <li><strong>不允许或受到限制时</strong>：不使用广告标识符（IDFA），请求非个性化广告。即使在这种情况下，IP 地址、广告标识符以外的设备标识符、广告的展示和操作、诊断信息等仍会为广告投放、展示频次控制、效果衡量和防止作弊而发送给 Google。</li>
+    </ul>
+    <p>可在 iOS 的“设置”→“隐私与安全性”→“跟踪”中更改许可。在可以更改同意设置的地区，应用的设置中会显示“广告同意设置”。</p>
+    <p>关于 Google 如何处理信息，请参阅
+      <a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 如何使用从采用其服务的网站或应用收集的信息</a>。</p>
+  </section>
+
+  <section>
+    <h2>使用情况分析（Firebase Analytics）</h2>
+    <p>为改进应用，我们使用 Google 的 Firebase Analytics 统计使用情况。应用自身记录的内容是：打开过商店、领取了购买的物品（品项、货币、金额）、看完了视频广告（来自哪个按钮）、查看过抢先发售页面。</p>
+    <p>此外，Firebase Analytics 会自动统计为每个应用随机生成的 ID（应用实例 ID）、首次启动、启动次数、使用时长、应用内购买记录等基本操作、设备机型、操作系统、语言、应用版本，以及根据 IP 地址推测的大致地区（国家或地区）。</p>
+    <p>邀请码、交换标识符、购买交易 ID、姓名、电子邮件地址和作品内容不会发送给 Firebase Analytics。Firebase Analytics 设置为不发送广告标识符（IDFA）和供应商标识符（IDFV）。不使用屏幕自动统计，统计结果不用于跟踪、广告投放、受众群体关联或个性化。无论您对 Apple 跟踪许可的回答如何，Firebase Analytics 收集的内容都相同。</p>
+    <p>在需要同意的地区（欧洲经济区、英国、瑞士等），在您于 Google 的同意画面中许可之前，不会启动 Firebase Analytics，也不会发送任何内容。如在应用设置的“广告同意设置”中撤回同意，此后将停止收集。</p>
+    <p>关于 Google 如何处理信息，请参阅 <a href="https://firebase.google.com/support/privacy?hl=zh-cn">Firebase 中的隐私权和安全性</a>。</p>
+  </section>
+
+  <section>
+    <h2>保存在设备上的内容</h2>
+    <p>以下内容保存在您的设备上。交换和邀请所需的信息如上所述在服务器上处理。</p>
+    <ul>
+      <li>您制作的捏捏乐（形状、口味、表情、闪粉、名字）和收藏</li>
+      <li>扭蛋结果、持有的券和碎片数量</li>
+      <li>声音、振动等设置</li>
+    </ul>
+    <p>交换和邀请的身份验证值保存在 iOS 钥匙串中，删除应用后仍可能保留。本应用没有将游玩进度同步到应用自有云端的功能。</p>
+  </section>
+
+  <section>
+    <h2>应用内购买</h2>
+    <p>券、新手礼包、季节套装和夜宵托盘的购买通过 Apple 的 App Store 进行，付款信息由 Apple 处理。用于交付购买内容的交易信息在应用内处理。
+      开发者不会收到信用卡等付款信息。
+      关于 Apple 如何处理信息，请参阅 <a href="https://www.apple.com/legal/privacy/szh/">Apple 隐私政策</a>。</p>
+  </section>
+
+  <section>
+    <h2>分享</h2>
+    <p>按下“分享”会打开 iPhone 的共享表单。捏捏乐的图片、邀请码等分享给谁或哪个服务，由您自己选择。
+      分享的内容按照所选应用或服务的条款处理。分享对象不会发送到 SQUISH LAB 的服务器。</p>
+  </section>
+
+  <section>
+    <h2>关于儿童使用</h2>
+    <p>交换和邀请、广告、使用情况分析按上述说明处理数据。
+      广告内容在 Google AdMob 中将上限设为 G（适合所有年龄）。
+      应用内购买可以通过 iPhone 的“屏幕使用时间”或“购买前询问”进行限制。</p>
+  </section>
+
+  <section>
+    <h2>本政策的变更</h2>
+    <p>内容变更时，将在本页面告知。</p>
+    <p class="muted">制定日期：2026 年 10 月 8 日／修订日期：2026 年 12 月 10 日（更新了因跟踪许可回答不同而产生的差异说明）</p>
+  </section>
+
+  <section>
+    <h2>联系我们</h2>
+    <p>联系方式：<a href="mailto:cannappworks@gmail.com?subject=SQUISH%20LAB">cannappworks@gmail.com</a></p>
+  </section>
+  </article>
+
+  <article id="zh-Hant" lang="zh-Hant">
+  <header class="top">
+    <h1>隱私權政策</h1>
+    <p class="lead">SQUISH LAB（iPhone App）</p>
+  </header>
+
+  <section>
+    <h2>使用哪些資訊</h2>
+    <p>不需要註冊帳號。交換與邀請功能不需要您的姓名、電子郵件地址，也不需要取用聯絡人。
+      日常的遊玩進度儲存在裝置上。交換與邀請使用 Cloudflare 上的伺服器，影片廣告使用 Google AdMob，使用情況統計使用 Google Firebase Analytics。</p>
+  </section>
+
+  <section>
+    <h2>交換佈告欄</h2>
+    <p>App 會產生一個隨機值用來辨別使用者，並傳送到伺服器供驗證使用。伺服器資料庫儲存的不是原始值，而是經單向轉換的識別碼（雜湊值）。</p>
+    <ul>
+      <li>儲存拿出的物品與想要的物品、募集的識別編號、時間與狀態、暗號（若有設定）、成立的交換、領取紀錄，以及固定樣式的感謝印章。對於「幫我選」「不同口味也行」的募集，也會儲存您已經擁有、因而無法領取的物品資訊。</li>
+      <li>為避免重複領取交換到的物品，儲存用於交換的存檔資料識別碼。為防止作弊，也會儲存 Apple App Attest 金鑰的資訊（公開金鑰等）與每日的操作次數。</li>
+      <li>搜尋募集時傳送的「可拿出的物品」與「想要的物品」清單用於挑選候選項目，該搜尋要求中的清單本身不會儲存到資料庫。</li>
+    </ul>
+    <p>公開的募集也會顯示給其他使用者。設定了暗號的募集，會顯示給用相同暗號搜尋的人。沒有向交換對象傳送自由撰寫的文字或圖片的功能。</p>
+  </section>
+
+  <section>
+    <h2>邀請朋友</h2>
+    <p>儲存 8 位數邀請碼、邀請方與輸入方的識別碼、邀請碼的使用狀況與輸入次數。目的是發送邀請獎勵，並防止重複領取與惡作劇。不會傳送裝置中的聯絡人。</p>
+    <p>由於通訊使用 Cloudflare，Cloudflare 可能會處理 IP 位址等通訊資訊。
+      App 也會取得伺服器時間，用來判斷每日的免費額度。取得時間時不會附上交換與邀請的識別碼。</p>
+  </section>
+
+  <section>
+    <h2>伺服器上的保存期間與刪除</h2>
+    <p>交換募集於 14 天後到期。撤回的募集與到期的募集，自狀態更新起超過 30 天後會陸續刪除。
+      成立的交換、邀請碼的使用紀錄等，為了確認結果與防止作弊，即使刪除 App 也不會自動刪除。如需查詢或刪除伺服器上儲存的資訊，請透過下方聯絡方式與我們聯繫。請勿傳送驗證用的秘密值。</p>
+  </section>
+
+  <section>
+    <h2>廣告（Google AdMob）</h2>
+    <p>只有在您自行按下追加抽扭蛋的按鈕，或用來累積券的影片按鈕時，才會播放影片廣告。即使您未選擇播放，App 也可能依同意狀態預先載入廣告。</p>
+    <p>每次啟動時，Google 的同意確認（User Messaging Platform）會查詢您是否位於需要同意的地區。此時 Google 會處理依 IP 位址推估的概略地區，以及同意畫面的操作與運作資訊。在需要的地區會顯示同意畫面。</p>
+    <p>載入廣告時，Google 可能將 IP 位址（包括據此推估的概略地區）、裝置等識別碼、App 內的操作、廣告的顯示與操作、當機與效能診斷資訊等，用於廣告投放與成效評估、分析以及防止作弊。</p>
+    <p>在 iOS 上，經過 Google 的同意確認後，當您按下並放開捏捏樂時，或按下影片按鈕重新準備廣告時，如果您尚未回覆 Apple 的追蹤許可（App Tracking Transparency），App 會向您詢問。廣告只會在 Google 允許發出要求且此回覆已確定後載入。依您的回覆會有以下不同。無論哪一種情況，都能使用 App 的所有功能。</p>
+    <ul>
+      <li><strong>允許時</strong>：包含廣告識別碼（IDFA）在內的裝置識別碼、廣告資料、App 內的操作與概略位置資訊，可能用於跨其他公司的 App 與網站進行追蹤，以投放及評估適合您的廣告。</li>
+      <li><strong>不允許或受到限制時</strong>：不使用廣告識別碼（IDFA），要求非個人化廣告。即使在這種情況下，IP 位址、廣告識別碼以外的裝置識別碼、廣告的顯示與操作、診斷資訊等，仍會為了廣告投放、顯示次數控管、成效評估與防止作弊而傳送給 Google。</li>
+    </ul>
+    <p>可在 iOS 的「設定」→「隱私權與安全性」→「追蹤」中變更許可。在可變更同意設定的地區，App 的設定中會顯示「廣告同意設定」。</p>
+    <p>關於 Google 如何處理資訊，請參閱
+      <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何使用採用其服務的網站或應用程式所提供的資訊</a>。</p>
+  </section>
+
+  <section>
+    <h2>使用情況分析（Firebase Analytics）</h2>
+    <p>為改善 App，我們使用 Google 的 Firebase Analytics 統計使用情況。App 本身記錄的內容是：開啟過商店、領取了購買的物品（品項、幣別、金額）、看完了影片廣告（來自哪個按鈕）、瀏覽過搶先販售頁面。</p>
+    <p>此外，Firebase Analytics 會自動統計每個 App 隨機產生的 ID（應用程式執行個體 ID）、首次啟動、啟動次數、使用時間、App 內購買紀錄等基本操作、裝置機型、作業系統、語言、App 版本，以及依 IP 位址推估的概略地區（國家或地區）。</p>
+    <p>邀請碼、交換識別碼、購買交易 ID、姓名、電子郵件地址與作品內容不會傳送給 Firebase Analytics。Firebase Analytics 設定為不傳送廣告識別碼（IDFA）與供應商識別碼（IDFV）。不使用畫面自動評估，統計結果不用於追蹤、廣告投放、目標對象串連或個人化。無論您對 Apple 追蹤許可的回覆為何，Firebase Analytics 收集的內容都相同。</p>
+    <p>在需要同意的地區（歐洲經濟區、英國、瑞士等），在您於 Google 的同意畫面許可之前，不會啟動 Firebase Analytics，也不會傳送任何內容。若在 App 設定的「廣告同意設定」中撤回同意，之後將停止收集。</p>
+    <p>關於 Google 如何處理資訊，請參閱 <a href="https://firebase.google.com/support/privacy?hl=zh-tw">Firebase 的隱私權與安全性</a>。</p>
+  </section>
+
+  <section>
+    <h2>儲存在裝置上的內容</h2>
+    <p>以下內容儲存在您的裝置上。交換與邀請所需的資訊，如上所述在伺服器上處理。</p>
+    <ul>
+      <li>您製作的捏捏樂（形狀、口味、表情、亮粉、名字）與收藏</li>
+      <li>扭蛋結果、持有的券與碎片數量</li>
+      <li>聲音、震動等設定</li>
+    </ul>
+    <p>交換與邀請的驗證值儲存在 iOS 鑰匙圈中，刪除 App 後仍可能保留。本 App 沒有將遊玩進度同步到 App 專屬雲端的功能。</p>
+  </section>
+
+  <section>
+    <h2>App 內購買</h2>
+    <p>券、新手禮包、季節套組與宵夜托盤的購買透過 Apple 的 App Store 進行，付款資訊由 Apple 處理。用於交付購買內容的交易資訊在 App 內處理。
+      開發者不會收到信用卡等付款資訊。
+      關於 Apple 如何處理資訊，請參閱 <a href="https://www.apple.com/legal/privacy/tzh/">Apple 隱私權政策</a>。</p>
+  </section>
+
+  <section>
+    <h2>分享</h2>
+    <p>按下「分享」會開啟 iPhone 的分享表單。捏捏樂的圖片、邀請碼等要分享給誰或哪個服務，由您自行選擇。
+      分享的內容依所選 App 或服務的條款處理。分享對象不會傳送到 SQUISH LAB 的伺服器。</p>
+  </section>
+
+  <section>
+    <h2>關於兒童使用</h2>
+    <p>交換與邀請、廣告、使用情況分析依上述說明處理資料。
+      廣告內容在 Google AdMob 中將上限設為 G（適合所有年齡）。
+      App 內購買可透過 iPhone 的「螢幕使用時間」或「購買前詢問」加以限制。</p>
+  </section>
+
+  <section>
+    <h2>本政策的變更</h2>
+    <p>內容有變更時，將在本頁面公告。</p>
+    <p class="muted">制定日期：2026 年 10 月 8 日／修訂日期：2026 年 12 月 10 日（更新追蹤許可回覆不同所造成差異的說明）</p>
+  </section>
+
+  <section>
+    <h2>聯絡我們</h2>
+    <p>聯絡方式：<a href="mailto:cannappworks@gmail.com?subject=SQUISH%20LAB">cannappworks@gmail.com</a></p>
+  </section>
+  </article>
+
+  <article id="ko" lang="ko">
+  <header class="top">
+    <h1>개인정보 처리방침</h1>
+    <p class="lead">SQUISH LAB (iPhone 앱)</p>
+  </header>
+
+  <section>
+    <h2>어떤 정보를 사용하나요</h2>
+    <p>계정 등록은 없습니다. 교환·초대 기능은 이름, 이메일 주소, 연락처 접근을 필요로 하지 않습니다.
+      평소 놀이 진행 상황은 기기에 저장합니다. 교환·초대에는 Cloudflare 상의 서버를, 동영상 광고에는 Google AdMob을, 이용 현황 집계에는 Google Firebase Analytics를 사용합니다.</p>
+  </section>
+
+  <section>
+    <h2>교환 게시판</h2>
+    <p>앱은 본인을 구별하기 위한 임의의 값을 만들어 인증용으로 서버에 보냅니다. 서버 데이터베이스에는 원래 값이 아니라 단방향으로 변환한 식별자(해시)를 저장합니다.</p>
+    <ul>
+      <li>내놓는 것과 원하는 것, 모집의 식별 번호·시각·상태, 암호(설정한 경우), 성사된 교환, 수령 기록, 정해진 형식의 감사 스탬프를 저장합니다. ‘골라줘’, ‘다른 맛도 OK’ 모집에서는 이미 가지고 있어 받을 수 없는 것의 정보도 저장합니다.</li>
+      <li>교환한 물건을 두 번 받지 않도록 교환에 사용한 저장 데이터의 식별자를 저장합니다. 부정행위 방지를 위해 Apple App Attest 키 정보(공개 키 등)와 하루 조작 횟수도 저장합니다.</li>
+      <li>모집을 찾을 때 보내는 내놓을 수 있는 것·원하는 것 목록은 후보를 고르는 데 사용하며, 이 검색 요청의 목록 자체는 데이터베이스에 저장하지 않습니다.</li>
+    </ul>
+    <p>공개 모집은 다른 이용자에게도 표시됩니다. 암호를 설정한 모집은 같은 암호로 검색한 사람에게 표시됩니다. 자유롭게 작성한 글이나 이미지를 교환 상대에게 보내는 기능은 없습니다.</p>
+  </section>
+
+  <section>
+    <h2>친구 초대</h2>
+    <p>8자리 초대 코드, 초대한 쪽과 입력한 쪽의 식별자, 코드 이용 상황과 입력 횟수를 저장합니다. 초대 보상을 전달하고 중복 수령과 장난을 막기 위해서입니다. 기기의 연락처는 전송하지 않습니다.</p>
+    <p>통신에 Cloudflare를 사용하므로 IP 주소 등의 통신 정보를 Cloudflare가 취급할 수 있습니다.
+      앱은 하루 무료분을 판정하기 위해 서버 시각도 가져옵니다. 이 시각 요청에는 교환·초대 식별자를 붙이지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>서버 보관 기간과 삭제</h2>
+    <p>교환 모집은 14일이 지나면 만료됩니다. 취소한 모집과 만료된 모집은 상태가 갱신된 때부터 30일이 지난 후 순차적으로 삭제됩니다.
+      성사된 교환과 초대 코드 이용 기록 등은 결과 확인과 부정행위 방지를 위해 앱을 삭제해도 자동으로 삭제되지 않습니다. 서버에 저장된 정보의 확인·삭제는 아래 문의처로 연락해 주세요. 인증용 비밀 값은 보내지 마세요.</p>
+  </section>
+
+  <section>
+    <h2>광고 (Google AdMob)</h2>
+    <p>동영상 광고는 가챠를 추가로 뽑는 버튼이나 티켓을 모으는 동영상 버튼을 직접 눌렀을 때만 재생됩니다. 재생을 선택하지 않아도 동의 상태에 따라 광고를 미리 불러올 수 있습니다.</p>
+    <p>앱을 시작할 때마다 Google의 동의 확인(User Messaging Platform)이 동의가 필요한 지역인지 확인합니다. 이때 Google은 IP 주소로 추정한 대략적인 지역, 동의 화면 조작과 동작 정보를 취급합니다. 필요한 지역에서는 동의 화면을 표시합니다.</p>
+    <p>광고를 불러올 때 Google은 IP 주소(대략적인 지역 추정 포함), 기기 등의 식별자, 앱 조작, 광고 표시와 조작, 비정상 종료·성능 진단 정보 등을 광고 게재와 측정, 분석, 부정행위 방지에 사용할 수 있습니다.</p>
+    <p>iOS에서는 Google의 동의 확인 후, 스퀴시를 눌렀다 뗄 때 또는 동영상 버튼을 눌러 광고를 다시 준비할 때, Apple의 추적 허용(App Tracking Transparency)에 아직 답하지 않았다면 여쭤봅니다. 광고는 Google이 요청을 허용하고 이 답변이 정해진 뒤에 불러옵니다. 답변에 따라 다음과 같이 달라집니다. 어느 경우든 앱의 모든 기능을 사용할 수 있습니다.</p>
+    <ul>
+      <li><strong>허용한 경우</strong>: 광고 ID(IDFA)를 포함한 기기 식별자, 광고 데이터, 앱 조작, 대략적인 위치 정보를, 사용자에게 맞는 광고의 게재와 측정을 위해 다른 회사의 앱과 웹사이트에 걸친 추적에 사용할 수 있습니다.</li>
+      <li><strong>허용하지 않은 경우·제한된 경우</strong>: 광고 ID(IDFA)는 사용하지 않고 맞춤설정되지 않은 광고를 요청합니다. 이 경우에도 IP 주소, 광고 ID 이외의 기기 식별자, 광고 표시와 조작, 진단 정보 등은 광고 게재·노출 횟수 조정·측정·부정행위 방지를 위해 Google에 전송됩니다.</li>
+    </ul>
+    <p>허용 여부는 iOS의 ‘설정’ → ‘개인정보 보호 및 보안’ → ‘추적’에서 변경할 수 있습니다. 동의 설정을 변경할 수 있는 지역에서는 앱 설정에 ‘광고 동의 설정’이 표시됩니다.</p>
+    <p>Google의 정보 취급 방식은
+      <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 서비스를 사용하는 사이트 또는 앱에서 수집한 정보를 Google이 사용하는 방법</a>을 참조해 주세요.</p>
+  </section>
+
+  <section>
+    <h2>이용 현황 분석 (Firebase Analytics)</h2>
+    <p>앱 개선을 위해 Google의 Firebase Analytics로 이용 현황을 집계합니다. 앱에서 직접 기록하는 것은 상점을 연 것, 구매한 물품을 받은 것(품목·통화·금액), 동영상 광고를 끝까지 본 것(어느 버튼에서인지), 선행 판매 페이지를 본 것입니다.</p>
+    <p>그 밖에 Firebase Analytics는 앱마다 무작위로 생성되는 ID(앱 인스턴스 ID), 첫 실행·실행 횟수·이용 시간·앱 내 구입 기록 등의 기본 조작, 기기 기종·OS·언어·앱 버전, IP 주소로 추정한 대략적인 지역(국가·지역)을 자동으로 집계합니다.</p>
+    <p>초대 코드, 교환 식별자, 구매 거래 ID, 이름, 이메일 주소, 작품 내용은 Firebase Analytics에 보내지 않습니다. Firebase Analytics는 광고 ID(IDFA)와 기기의 공급업체 식별자(IDFV)를 보내지 않도록 설정되어 있습니다. 화면 자동 측정은 사용하지 않으며, 집계 결과를 추적, 광고 게재, 잠재고객 연동, 맞춤설정에 사용하지 않습니다. Apple 추적 허용에 어떻게 답하든 Firebase Analytics가 수집하는 내용은 같습니다.</p>
+    <p>동의가 필요한 지역(EEA·영국·스위스 등)에서는 Google의 동의 화면에서 허용하기 전까지 Firebase Analytics를 시작하지 않으며 아무것도 보내지 않습니다. 앱 설정의 ‘광고 동의 설정’에서 동의를 철회하면 그 이후의 수집을 중단합니다.</p>
+    <p>Google의 정보 취급 방식은 <a href="https://firebase.google.com/support/privacy?hl=ko">Firebase의 개인정보 보호 및 보안</a>을 참조해 주세요.</p>
+  </section>
+
+  <section>
+    <h2>기기에 저장하는 것</h2>
+    <p>다음 항목은 사용 중인 기기에 저장합니다. 교환·초대에 필요한 정보는 위에 적은 대로 서버에서 취급합니다.</p>
+    <ul>
+      <li>만든 스퀴시(모양·맛·표정·글리터·이름)와 컬렉션</li>
+      <li>가챠 결과, 보유한 티켓과 조각의 수</li>
+      <li>소리·진동 등의 설정</li>
+    </ul>
+    <p>교환·초대의 인증용 값은 iOS 키체인에 저장하며, 앱을 삭제해도 남을 수 있습니다. 이 앱에는 놀이 진행 상황을 앱 자체 클라우드에 동기화하는 기능이 없습니다.</p>
+  </section>
+
+  <section>
+    <h2>앱 내 구입</h2>
+    <p>티켓, 첫 구매 팩, 시즌 세트, 야식 트레이의 구매는 Apple의 App Store를 통해 이루어지며 결제 정보는 Apple이 처리합니다. 구매한 물품을 전달하기 위한 거래 정보는 앱 안에서 처리합니다.
+      개발자가 신용카드 등의 결제 정보를 받는 일은 없습니다.
+      Apple의 정보 취급 방식은 <a href="https://www.apple.com/legal/privacy/kr/">Apple 개인정보 처리방침</a>을 참조해 주세요.</p>
+  </section>
+
+  <section>
+    <h2>공유</h2>
+    <p>‘공유’를 누르면 iPhone의 공유 시트가 열립니다. 스퀴시 이미지나 초대 코드 등을 공유할 상대나 서비스는 직접 선택합니다.
+      공유한 내용은 선택한 앱·서비스의 약관에 따라 취급됩니다. 공유 대상은 SQUISH LAB 서버에 전송되지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>어린이의 이용에 대하여</h2>
+    <p>교환·초대, 광고, 이용 현황 분석은 위에서 설명한 대로 데이터를 취급합니다.
+      광고 콘텐츠는 Google AdMob에서 상한을 G(전체 이용가)로 설정했습니다.
+      앱 내 구입은 iPhone의 ‘스크린 타임’이나 ‘구입 요청’으로 제한할 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>이 방침의 변경</h2>
+    <p>내용을 변경할 때는 이 페이지에서 알려 드립니다.</p>
+    <p class="muted">제정일: 2026년 10월 8일 / 개정일: 2026년 12월 10일 (추적 허용 답변에 따른 차이 설명을 갱신)</p>
+  </section>
+
+  <section>
+    <h2>문의</h2>
+    <p>문의: <a href="mailto:cannappworks@gmail.com?subject=SQUISH%20LAB">cannappworks@gmail.com</a></p>
+  </section>
+  </article>
+
+  <article id="es" lang="es">
+  <header class="top">
+    <h1>Política de privacidad</h1>
+    <p class="lead">SQUISH LAB (app para iPhone)</p>
+  </header>
+
+  <section>
+    <h2>Qué información usamos</h2>
+    <p>No hay registro de cuenta. Las funciones de intercambio e invitación no requieren tu nombre, tu dirección de correo ni acceso a tus contactos.
+      El progreso habitual del juego se guarda en tu dispositivo. Usamos servidores en Cloudflare para los intercambios e invitaciones, Google AdMob para los anuncios en vídeo y Google Firebase Analytics para las estadísticas de uso.</p>
+  </section>
+
+  <section>
+    <h2>Tablón de intercambios</h2>
+    <p>La app crea un valor aleatorio para distinguir a cada usuario y lo envía al servidor para la autenticación. La base de datos del servidor no guarda el valor original, sino un identificador convertido de forma irreversible (hash).</p>
+    <ul>
+      <li>Guardamos lo que ofreces y lo que buscas, el número de identificación, la hora y el estado de la oferta, el código (si lo configuras), los intercambios completados, los registros de recepción y los sellos de agradecimiento predefinidos. En las ofertas «Al azar» y «Cualquier sabor», también guardamos información sobre los artículos que ya tienes y que por eso no puedes recibir.</li>
+      <li>Para que un artículo intercambiado no se reciba dos veces, guardamos un identificador de los datos de guardado usados en el intercambio. Para evitar abusos, también guardamos información de las claves de App Attest de Apple (como la clave pública) y el número de operaciones por día.</li>
+      <li>La lista de lo que puedes ofrecer y lo que buscas, que se envía al buscar ofertas, se usa para elegir candidatas; la lista de esa solicitud de búsqueda no se guarda en la base de datos.</li>
+    </ul>
+    <p>Las ofertas públicas también se muestran a otros usuarios. Las ofertas con código se muestran a quienes buscan con el mismo código. No existe ninguna función para enviar texto libre o imágenes a la otra persona del intercambio.</p>
+  </section>
+
+  <section>
+    <h2>Invitar amigos</h2>
+    <p>Guardamos el código de invitación de 8 dígitos, los identificadores de quien invita y de quien introduce el código, el uso del código y el número de intentos de introducción. Sirve para entregar las recompensas de invitación y evitar recepciones duplicadas y travesuras. Los contactos del dispositivo no se envían.</p>
+    <p>Como la comunicación pasa por Cloudflare, Cloudflare puede tratar información de la conexión, como las direcciones IP.
+      La app también obtiene la hora del servidor para determinar lo gratuito de cada día. En esa consulta de la hora no se adjuntan los identificadores de intercambio ni de invitación.</p>
+  </section>
+
+  <section>
+    <h2>Plazo de conservación en el servidor y eliminación</h2>
+    <p>Las ofertas de intercambio caducan a los 14 días. Las ofertas retiradas y las caducadas se eliminan progresivamente una vez pasados 30 días desde la actualización de su estado.
+      Los registros como los intercambios completados y el uso de códigos de invitación no se eliminan automáticamente aunque borres la app, para poder comprobar resultados y evitar abusos. Para consultar o eliminar la información guardada en el servidor, ponte en contacto con nosotros en la dirección indicada abajo. No envíes el valor secreto de autenticación.</p>
+  </section>
+
+  <section>
+    <h2>Publicidad (Google AdMob)</h2>
+    <p>Los anuncios en vídeo se reproducen solo cuando tú pulsas el botón para sacar una vez más en el gacha o el botón de vídeo para acumular boletos. Aunque no elijas reproducirlos, los anuncios pueden cargarse por adelantado según el estado del consentimiento.</p>
+    <p>Cada vez que se inicia la app, la comprobación de consentimiento de Google (User Messaging Platform) consulta si estás en una región donde se requiere consentimiento. Para ello, Google trata la región aproximada estimada a partir de la dirección IP e información sobre las interacciones con la pantalla de consentimiento y su funcionamiento. En las regiones donde es necesario, se muestra la pantalla de consentimiento.</p>
+    <p>Al cargar anuncios, Google puede usar la dirección IP (incluida la región aproximada estimada), identificadores como los del dispositivo, las interacciones en la app, las visualizaciones e interacciones con anuncios, la información de diagnóstico de fallos y rendimiento, etc., para publicar y medir anuncios, para análisis y para prevenir fraudes.</p>
+    <p>En iOS, después de la comprobación de consentimiento de Google, cuando presionas y sueltas un squishy, o cuando pulsas un botón de vídeo para volver a preparar un anuncio, te pedimos el permiso de rastreo de Apple (App Tracking Transparency) si todavía no lo has respondido. Los anuncios se cargan solo después de que Google permita la solicitud y de que esa respuesta esté decidida. Según tu respuesta, cambia lo siguiente. En ambos casos puedes usar todas las funciones de la app.</p>
+    <ul>
+      <li><strong>Si lo permites</strong>: los identificadores del dispositivo, incluido el identificador de publicidad (IDFA), los datos publicitarios, las interacciones en la app y la ubicación aproximada pueden usarse para rastrearte en apps y sitios web de otras empresas, a fin de publicar y medir anuncios adecuados para ti.</li>
+      <li><strong>Si no lo permites o está restringido</strong>: no se usa el identificador de publicidad (IDFA) y se solicitan anuncios no personalizados. También en este caso, la dirección IP, los identificadores del dispositivo distintos del identificador de publicidad, las visualizaciones e interacciones con anuncios, la información de diagnóstico, etc., se envían a Google para publicar anuncios, limitar su frecuencia, medirlos y prevenir fraudes.</li>
+    </ul>
+    <p>Puedes cambiar el permiso en Ajustes → Privacidad y seguridad → Rastreo de iOS. En las regiones donde se puede cambiar el consentimiento, en los ajustes de la app aparece «Consentimiento de anuncios».</p>
+    <p>Para saber cómo trata Google la información, consulta
+      <a href="https://policies.google.com/technologies/partner-sites?hl=es">Cómo usa Google la información de sitios web o aplicaciones que utilizan sus servicios</a>.</p>
+  </section>
+
+  <section>
+    <h2>Análisis de uso (Firebase Analytics)</h2>
+    <p>Para mejorar la app, elaboramos estadísticas de uso con Firebase Analytics de Google. La app registra: que se ha abierto la tienda, que se ha recibido un artículo comprado (artículo, moneda e importe), que se ha visto un anuncio en vídeo hasta el final (y desde qué botón) y que se ha visto la página de venta anticipada.</p>
+    <p>Además, Firebase Analytics recopila automáticamente un ID aleatorio creado para cada app (ID de instancia de la app); actividad básica como el primer inicio, el número de inicios, el tiempo de uso y los registros de compras dentro de la app; el modelo del dispositivo, el sistema operativo, el idioma y la versión de la app; y la región aproximada (país o región) estimada a partir de la dirección IP.</p>
+    <p>No enviamos a Firebase Analytics códigos de invitación, identificadores de intercambio, ID de transacciones de compra, nombres, direcciones de correo ni el contenido de tus creaciones. Firebase Analytics está configurado para no enviar el identificador de publicidad (IDFA) ni el identificador de proveedor del dispositivo (IDFV). No se usa la medición automática de pantallas, y los resultados no se utilizan para rastreo, publicación de anuncios, vinculación de audiencias ni personalización. Lo que recopila Firebase Analytics es lo mismo sea cual sea tu respuesta al permiso de rastreo de Apple.</p>
+    <p>En las regiones donde se requiere consentimiento (como el EEE, el Reino Unido y Suiza), Firebase Analytics no se inicia ni envía nada hasta que lo permites en la pantalla de consentimiento de Google. Si retiras el consentimiento en «Consentimiento de anuncios», en los ajustes de la app, la recopilación se detiene a partir de entonces.</p>
+    <p>Para saber cómo trata Google la información, consulta <a href="https://firebase.google.com/support/privacy?hl=es">Privacidad y seguridad en Firebase</a>.</p>
+  </section>
+
+  <section>
+    <h2>Lo que se guarda en el dispositivo</h2>
+    <p>Lo siguiente se guarda en tu dispositivo. La información necesaria para intercambios e invitaciones se trata en el servidor como se explica arriba.</p>
+    <ul>
+      <li>Los squishies que has creado (forma, sabor, cara, purpurina y nombre) y tu colección</li>
+      <li>Los resultados del gacha y el número de boletos y fragmentos que tienes</li>
+      <li>Ajustes como el sonido y la vibración</li>
+    </ul>
+    <p>El valor de autenticación para intercambios e invitaciones se guarda en el llavero de iOS y puede permanecer aunque borres la app. Esta app no tiene ninguna función para sincronizar el progreso con una nube propia.</p>
+  </section>
+
+  <section>
+    <h2>Compras dentro de la app</h2>
+    <p>Las compras de boletos, del Pack de inicio, de los sets de temporada y de la Bandeja de merienda nocturna se hacen a través del App Store de Apple, y Apple procesa la información de pago. La información de la transacción necesaria para entregarte la compra se procesa dentro de la app.
+      El desarrollador nunca recibe información de pago como los datos de tarjetas de crédito.
+      Para saber cómo trata Apple la información, consulta la <a href="https://www.apple.com/legal/privacy/es/">Política de privacidad de Apple</a>.</p>
+  </section>
+
+  <section>
+    <h2>Compartir</h2>
+    <p>Al pulsar «Compartir» se abre la hoja para compartir del iPhone. Tú eliges con quién o con qué servicio compartes las imágenes de tus squishies, los códigos de invitación, etc.
+      El contenido compartido se trata según las condiciones de la app o del servicio que elijas. El destino no se envía a los servidores de SQUISH LAB.</p>
+  </section>
+
+  <section>
+    <h2>Uso por parte de menores</h2>
+    <p>Los intercambios e invitaciones, la publicidad y el análisis de uso tratan datos como se explica arriba.
+      El contenido de los anuncios está limitado en Google AdMob a la categoría G (apto para todos los públicos).
+      Las compras dentro de la app se pueden restringir con «Tiempo en pantalla» o «Solicitar compra» del iPhone.</p>
+  </section>
+
+  <section>
+    <h2>Cambios en esta política</h2>
+    <p>Si cambiamos el contenido, lo comunicaremos en esta página.</p>
+    <p class="muted">Fecha de establecimiento: 8 de octubre de 2026 / Fecha de revisión: 10 de diciembre de 2026 (se actualizó la explicación de las diferencias según la respuesta al permiso de rastreo)</p>
+  </section>
+
+  <section>
+    <h2>Contacto</h2>
+    <p>Contacto: <a href="mailto:cannappworks@gmail.com?subject=SQUISH%20LAB">cannappworks@gmail.com</a></p>
+  </section>
+  </article>
+
+  <article id="fr" lang="fr">
+  <header class="top">
+    <h1>Politique de confidentialité</h1>
+    <p class="lead">SQUISH LAB (app iPhone)</p>
+  </header>
+
+  <section>
+    <h2>Quelles informations nous utilisons</h2>
+    <p>Il n’y a pas de création de compte. Les fonctions d’échange et d’invitation ne demandent ni votre nom, ni votre adresse e-mail, ni l’accès à vos contacts.
+      La progression habituelle du jeu est enregistrée sur votre appareil. Nous utilisons des serveurs chez Cloudflare pour les échanges et les invitations, Google AdMob pour les publicités vidéo et Google Firebase Analytics pour les statistiques d’utilisation.</p>
+  </section>
+
+  <section>
+    <h2>Tableau d’échanges</h2>
+    <p>L’app crée une valeur aléatoire pour distinguer chaque utilisateur et l’envoie au serveur à des fins d’authentification. La base de données du serveur n’enregistre pas la valeur d’origine, mais un identifiant converti de façon irréversible (hachage).</p>
+    <ul>
+      <li>Nous enregistrons ce que vous proposez et ce que vous recherchez, le numéro d’identification, l’heure et l’état de l’annonce, le code (si vous en définissez un), les échanges conclus, les traces de réception et les tampons de remerciement prédéfinis. Pour les annonces « Au hasard » et « Autre parfum OK », nous enregistrons aussi des informations sur les objets que vous possédez déjà et ne pouvez donc pas recevoir.</li>
+      <li>Pour qu’un objet échangé ne soit pas reçu deux fois, nous enregistrons un identifiant des données de sauvegarde utilisées pour l’échange. Pour prévenir les abus, nous enregistrons aussi des informations sur les clés App Attest d’Apple (comme la clé publique) et le nombre d’opérations par jour.</li>
+      <li>La liste de ce que vous pouvez proposer et de ce que vous recherchez, envoyée lors d’une recherche d’annonces, sert à choisir des candidates ; la liste contenue dans cette requête de recherche n’est pas enregistrée dans la base de données.</li>
+    </ul>
+    <p>Les annonces publiques sont aussi visibles par les autres utilisateurs. Les annonces avec un code sont visibles par les personnes qui recherchent avec le même code. Aucune fonction ne permet d’envoyer un texte libre ou des images à la personne avec qui vous échangez.</p>
+  </section>
+
+  <section>
+    <h2>Inviter des amis</h2>
+    <p>Nous enregistrons le code d’invitation à 8 chiffres, les identifiants de la personne qui invite et de celle qui saisit le code, l’utilisation du code et le nombre de saisies. Cela sert à remettre les récompenses d’invitation et à empêcher les doubles réceptions et les mauvaises plaisanteries. Les contacts de l’appareil ne sont pas envoyés.</p>
+    <p>La communication passant par Cloudflare, Cloudflare peut traiter des informations de connexion telles que les adresses IP.
+      L’app récupère aussi l’heure du serveur pour déterminer les gratuités quotidiennes. Aucun identifiant d’échange ou d’invitation n’est joint à cette demande d’heure.</p>
+  </section>
+
+  <section>
+    <h2>Durée de conservation sur le serveur et suppression</h2>
+    <p>Les annonces d’échange expirent au bout de 14 jours. Les annonces retirées et expirées sont supprimées progressivement une fois 30 jours écoulés depuis la mise à jour de leur état.
+      Les traces telles que les échanges conclus et l’utilisation des codes d’invitation ne sont pas supprimées automatiquement, même si vous supprimez l’app, afin de pouvoir vérifier les résultats et prévenir les abus. Pour consulter ou faire supprimer les informations enregistrées sur le serveur, contactez-nous à l’adresse ci-dessous. N’envoyez pas la valeur secrète d’authentification.</p>
+  </section>
+
+  <section>
+    <h2>Publicité (Google AdMob)</h2>
+    <p>Les publicités vidéo ne sont lues que lorsque vous appuyez vous-même sur le bouton pour un tirage gacha supplémentaire ou sur le bouton vidéo pour gagner des tickets. Même si vous ne choisissez pas de les lire, des publicités peuvent être chargées à l’avance selon l’état du consentement.</p>
+    <p>À chaque démarrage, la vérification du consentement de Google (User Messaging Platform) détermine si vous êtes dans une région où le consentement est requis. Google traite alors la région approximative estimée à partir de l’adresse IP, ainsi que des informations sur les interactions avec l’écran de consentement et son fonctionnement. Dans les régions concernées, un écran de consentement s’affiche.</p>
+    <p>Lors du chargement des publicités, Google peut utiliser l’adresse IP (y compris la région approximative estimée), des identifiants tels que ceux de l’appareil, les interactions dans l’app, l’affichage des publicités et les interactions avec elles, les diagnostics de plantage et de performance, etc., pour la diffusion et la mesure des publicités, l’analyse et la prévention de la fraude.</p>
+    <p>Sur iOS, après la vérification du consentement de Google, lorsque vous pressez puis relâchez un squishy, ou lorsque vous appuyez sur un bouton vidéo pour préparer à nouveau une publicité, nous vous demandons l’autorisation de suivi d’Apple (App Tracking Transparency) si vous n’y avez pas encore répondu. Les publicités ne sont chargées qu’après que Google autorise la requête et que cette réponse est arrêtée. Selon votre réponse, les choses diffèrent comme suit. Dans les deux cas, vous pouvez utiliser toutes les fonctions de l’app.</p>
+    <ul>
+      <li><strong>Si vous autorisez</strong> : les identifiants de l’appareil, dont l’identifiant publicitaire (IDFA), les données publicitaires, les interactions dans l’app et la position approximative peuvent être utilisés pour le suivi à travers les apps et sites web d’autres entreprises, afin de diffuser et de mesurer des publicités qui vous correspondent.</li>
+      <li><strong>Si vous n’autorisez pas ou si le suivi est restreint</strong> : l’identifiant publicitaire (IDFA) n’est pas utilisé et des publicités non personnalisées sont demandées. Même dans ce cas, l’adresse IP, les identifiants de l’appareil autres que l’identifiant publicitaire, l’affichage des publicités et les interactions avec elles, les diagnostics, etc., sont envoyés à Google pour la diffusion, la limitation de la fréquence, la mesure et la prévention de la fraude.</li>
+    </ul>
+    <p>Vous pouvez modifier l’autorisation dans Réglages → Confidentialité et sécurité → Suivi sur iOS. Dans les régions où le consentement peut être modifié, « Consentement publicitaire » apparaît dans les réglages de l’app.</p>
+    <p>Pour savoir comment Google traite les informations, consultez
+      <a href="https://policies.google.com/technologies/partner-sites?hl=fr">Comment Google utilise les informations provenant des sites ou applications qui utilisent ses services</a>.</p>
+  </section>
+
+  <section>
+    <h2>Analyse d’utilisation (Firebase Analytics)</h2>
+    <p>Pour améliorer l’app, nous établissons des statistiques d’utilisation avec Firebase Analytics de Google. L’app enregistre : l’ouverture de la boutique, la réception d’un article acheté (article, devise et montant), le visionnage complet d’une publicité vidéo (et depuis quel bouton) et la consultation de la page de vente anticipée.</p>
+    <p>En outre, Firebase Analytics collecte automatiquement un identifiant aléatoire propre à chaque app (identifiant d’instance d’application) ; l’activité de base comme le premier lancement, le nombre de lancements, la durée d’utilisation et les traces d’achats intégrés ; le modèle de l’appareil, le système d’exploitation, la langue et la version de l’app ; ainsi que la région approximative (pays ou région) estimée à partir de l’adresse IP.</p>
+    <p>Nous n’envoyons à Firebase Analytics ni les codes d’invitation, ni les identifiants d’échange, ni les identifiants de transaction d’achat, ni les noms, ni les adresses e-mail, ni le contenu de vos créations. Firebase Analytics est réglé pour ne pas envoyer l’identifiant publicitaire (IDFA) ni l’identifiant fournisseur de l’appareil (IDFV). La mesure automatique des écrans n’est pas utilisée, et les résultats ne servent ni au suivi, ni à la diffusion de publicités, ni à l’association d’audiences, ni à la personnalisation. Ce que collecte Firebase Analytics est identique quelle que soit votre réponse à l’autorisation de suivi d’Apple.</p>
+    <p>Dans les régions où le consentement est requis (EEE, Royaume-Uni, Suisse, etc.), Firebase Analytics n’est pas démarré et rien n’est envoyé tant que vous ne l’avez pas autorisé sur l’écran de consentement de Google. Si vous retirez votre consentement via « Consentement publicitaire » dans les réglages de l’app, la collecte s’arrête à partir de ce moment.</p>
+    <p>Pour savoir comment Google traite les informations, consultez <a href="https://firebase.google.com/support/privacy?hl=fr">Confidentialité et sécurité dans Firebase</a>.</p>
+  </section>
+
+  <section>
+    <h2>Ce qui est enregistré sur l’appareil</h2>
+    <p>Les éléments suivants sont enregistrés sur votre appareil. Les informations nécessaires aux échanges et aux invitations sont traitées sur le serveur comme indiqué ci-dessus.</p>
+    <ul>
+      <li>Les squishies que vous avez créés (forme, parfum, visage, paillettes et nom) et votre collection</li>
+      <li>Les résultats du gacha et le nombre de tickets et d’éclats que vous possédez</li>
+      <li>Les réglages tels que le son et les vibrations</li>
+    </ul>
+    <p>La valeur d’authentification pour les échanges et les invitations est enregistrée dans le trousseau iOS et peut subsister même si vous supprimez l’app. Cette app n’a pas de fonction de synchronisation de la progression avec un cloud qui lui serait propre.</p>
+  </section>
+
+  <section>
+    <h2>Achats intégrés</h2>
+    <p>Les achats de tickets, du Pack de bienvenue, des sets saisonniers et du Plateau de goûter nocturne passent par l’App Store d’Apple, et Apple traite les informations de paiement. Les informations de transaction nécessaires pour vous remettre votre achat sont traitées dans l’app.
+      Le développeur ne reçoit jamais d’informations de paiement telles que les données de carte bancaire.
+      Pour savoir comment Apple traite les informations, consultez l’<a href="https://www.apple.com/legal/privacy/fr-ww/">Engagement de confidentialité d’Apple</a>.</p>
+  </section>
+
+  <section>
+    <h2>Partage</h2>
+    <p>Appuyer sur « Partager » ouvre la feuille de partage de l’iPhone. Vous choisissez les personnes ou les services avec lesquels partager les images de squishies, les codes d’invitation, etc.
+      Le contenu partagé est traité selon les conditions de l’app ou du service choisi. La destination du partage n’est pas envoyée aux serveurs de SQUISH LAB.</p>
+  </section>
+
+  <section>
+    <h2>Utilisation par les enfants</h2>
+    <p>Les échanges et invitations, la publicité et l’analyse d’utilisation traitent des données comme expliqué ci-dessus.
+      Le contenu des publicités est plafonné à G (tous publics) dans Google AdMob.
+      Les achats intégrés peuvent être limités avec « Temps d’écran » ou « Demander l’achat » sur iPhone.</p>
+  </section>
+
+  <section>
+    <h2>Modifications de cette politique</h2>
+    <p>En cas de modification du contenu, nous l’annoncerons sur cette page.</p>
+    <p class="muted">Établie le 8 octobre 2026 / Révisée le 10 décembre 2026 (mise à jour de l’explication des différences selon la réponse à l’autorisation de suivi)</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Contact : <a href="mailto:cannappworks@gmail.com?subject=SQUISH%20LAB">cannappworks@gmail.com</a></p>
+  </section>
+  </article>
+
+  <article id="de" lang="de">
+  <header class="top">
+    <h1>Datenschutzerklärung</h1>
+    <p class="lead">SQUISH LAB (iPhone-App)</p>
+  </header>
+
+  <section>
+    <h2>Welche Informationen wir verwenden</h2>
+    <p>Es gibt keine Kontoregistrierung. Die Tausch- und Einladungsfunktionen benötigen weder deinen Namen noch deine E-Mail-Adresse noch Zugriff auf deine Kontakte.
+      Der normale Spielfortschritt wird auf deinem Gerät gespeichert. Für Tausch und Einladungen nutzen wir Server bei Cloudflare, für Videowerbung Google AdMob und für Nutzungsstatistiken Google Firebase Analytics.</p>
+  </section>
+
+  <section>
+    <h2>Tauschbörse</h2>
+    <p>Die App erzeugt einen Zufallswert, um Nutzer zu unterscheiden, und sendet ihn zur Authentifizierung an den Server. In der Datenbank des Servers wird nicht der ursprüngliche Wert gespeichert, sondern eine nur in eine Richtung umgewandelte Kennung (Hash).</p>
+    <ul>
+      <li>Wir speichern, was du anbietest und suchst, Kennnummer, Zeitpunkt und Status des Angebots, den Code (falls festgelegt), abgeschlossene Tausche, Empfangsnachweise und vorgefertigte Dankesstempel. Bei Angeboten mit „Zufall“ oder „Andere Sorte OK“ speichern wir auch Angaben zu Dingen, die du bereits besitzt und deshalb nicht erhalten kannst.</li>
+      <li>Damit ein getauschter Gegenstand nicht doppelt empfangen wird, speichern wir eine Kennung der für den Tausch verwendeten Spielstanddaten. Zur Betrugsvorbeugung speichern wir außerdem Angaben zu den Schlüsseln von Apple App Attest (z. B. den öffentlichen Schlüssel) und die Anzahl der Aktionen pro Tag.</li>
+      <li>Die beim Suchen nach Angeboten gesendete Liste dessen, was du anbieten kannst und suchst, dient zur Auswahl passender Angebote; die Liste dieser Suchanfrage selbst wird nicht in der Datenbank gespeichert.</li>
+    </ul>
+    <p>Öffentliche Angebote werden auch anderen Nutzern angezeigt. Angebote mit Code werden Personen angezeigt, die mit demselben Code suchen. Es gibt keine Funktion, um frei geschriebene Texte oder Bilder an Tauschpartner zu senden.</p>
+  </section>
+
+  <section>
+    <h2>Freunde einladen</h2>
+    <p>Wir speichern den 8-stelligen Einladungscode, die Kennungen der einladenden und der den Code eingebenden Person, die Nutzung des Codes und die Anzahl der Eingaben. Das dient dazu, Einladungsbelohnungen zuzustellen und doppelten Empfang und Unfug zu verhindern. Kontakte vom Gerät werden nicht gesendet.</p>
+    <p>Da die Kommunikation über Cloudflare läuft, kann Cloudflare Verbindungsdaten wie IP-Adressen verarbeiten.
+      Die App ruft außerdem die Serverzeit ab, um das tägliche Gratis-Kontingent zu bestimmen. Bei diesem Zeitabruf werden keine Tausch- oder Einladungskennungen mitgesendet.</p>
+  </section>
+
+  <section>
+    <h2>Speicherdauer auf dem Server und Löschung</h2>
+    <p>Tauschangebote laufen nach 14 Tagen ab. Zurückgezogene und abgelaufene Angebote werden nach und nach gelöscht, sobald seit der Statusänderung 30 Tage vergangen sind.
+      Aufzeichnungen wie abgeschlossene Tausche und die Nutzung von Einladungscodes werden zur Überprüfung von Ergebnissen und zur Betrugsvorbeugung nicht automatisch gelöscht, auch wenn du die App löschst. Wenn du auf dem Server gespeicherte Informationen einsehen oder löschen lassen möchtest, kontaktiere uns unter der unten stehenden Adresse. Bitte sende nicht den geheimen Authentifizierungswert.</p>
+  </section>
+
+  <section>
+    <h2>Werbung (Google AdMob)</h2>
+    <p>Videowerbung wird nur abgespielt, wenn du selbst die Taste für einen zusätzlichen Gacha-Zug oder die Videotaste zum Sammeln von Tickets drückst. Auch wenn du das Abspielen nicht wählst, kann Werbung je nach Einwilligungsstatus im Voraus geladen werden.</p>
+    <p>Bei jedem Start prüft die Einwilligungsabfrage von Google (User Messaging Platform), ob du dich in einer Region befindest, in der eine Einwilligung erforderlich ist. Dabei verarbeitet Google die aus der IP-Adresse geschätzte ungefähre Region sowie Informationen zu Interaktionen mit dem Einwilligungsbildschirm und zu dessen Funktion. In den betreffenden Regionen wird ein Einwilligungsbildschirm angezeigt.</p>
+    <p>Beim Laden von Werbung kann Google die IP-Adresse (einschließlich der daraus geschätzten ungefähren Region), Geräte- und andere Kennungen, Interaktionen in der App, Einblendungen von und Interaktionen mit Werbung, Absturz- und Leistungsdiagnosen usw. für die Auslieferung und Messung von Werbung, für Analysen und zur Betrugsvorbeugung verwenden.</p>
+    <p>Unter iOS fragen wir nach der Einwilligungsabfrage von Google, wenn du ein Squishy drückst und loslässt oder wenn du eine Videotaste drückst, um Werbung erneut vorzubereiten, nach Apples Tracking-Erlaubnis (App Tracking Transparency), sofern du sie noch nicht beantwortet hast. Werbung wird erst geladen, nachdem Google die Anfrage zulässt und diese Antwort feststeht. Je nach Antwort ändert sich Folgendes. In beiden Fällen kannst du alle Funktionen der App nutzen.</p>
+    <ul>
+      <li><strong>Wenn du es erlaubst</strong>: Gerätekennungen einschließlich der Werbe-ID (IDFA), Werbedaten, Interaktionen in der App und der ungefähre Standort können für das Tracking über Apps und Websites anderer Unternehmen hinweg verwendet werden, um zu dir passende Werbung auszuliefern und zu messen.</li>
+      <li><strong>Wenn du es nicht erlaubst oder es eingeschränkt ist</strong>: Die Werbe-ID (IDFA) wird nicht verwendet, und es wird nicht personalisierte Werbung angefordert. Auch in diesem Fall werden IP-Adresse, andere Gerätekennungen als die Werbe-ID, Einblendungen von und Interaktionen mit Werbung, Diagnosedaten usw. an Google gesendet, um Werbung auszuliefern, ihre Häufigkeit zu begrenzen, sie zu messen und Betrug vorzubeugen.</li>
+    </ul>
+    <p>Du kannst die Erlaubnis unter iOS in „Einstellungen“ → „Datenschutz &amp; Sicherheit“ → „Tracking“ ändern. In Regionen, in denen die Einwilligung geändert werden kann, erscheint in den Einstellungen der App „Werbe-Einwilligung“.</p>
+    <p>Wie Google Informationen verarbeitet, erfährst du unter
+      <a href="https://policies.google.com/technologies/partner-sites?hl=de">Wie Google Informationen von Websites oder Apps verwendet, auf bzw. in denen unsere Dienste genutzt werden</a>.</p>
+  </section>
+
+  <section>
+    <h2>Nutzungsanalyse (Firebase Analytics)</h2>
+    <p>Zur Verbesserung der App erstellen wir mit Firebase Analytics von Google Nutzungsstatistiken. Die App selbst zeichnet auf: das Öffnen des Shops, den Erhalt eines gekauften Artikels (Artikel, Währung und Betrag), das vollständige Ansehen einer Videowerbung (und über welche Taste) sowie den Aufruf der Vorverkaufsseite.</p>
+    <p>Außerdem erfasst Firebase Analytics automatisch eine pro App zufällig erzeugte ID (App-Instanz-ID), grundlegende Aktivitäten wie ersten Start, Anzahl der Starts, Nutzungsdauer und Aufzeichnungen von In-App-Käufen, Gerätemodell, Betriebssystem, Sprache und App-Version sowie die aus der IP-Adresse geschätzte ungefähre Region (Land oder Region).</p>
+    <p>Einladungscodes, Tauschkennungen, Transaktions-IDs von Käufen, Namen, E-Mail-Adressen und Inhalte deiner Kreationen senden wir nicht an Firebase Analytics. Firebase Analytics ist so eingestellt, dass weder die Werbe-ID (IDFA) noch die Anbieterkennung des Geräts (IDFV) gesendet werden. Die automatische Bildschirmerfassung wird nicht genutzt, und die Auswertungen werden nicht für Tracking, Werbeauslieferung, Zielgruppenverknüpfung oder Personalisierung verwendet. Was Firebase Analytics erfasst, ist unabhängig von deiner Antwort auf Apples Tracking-Erlaubnis gleich.</p>
+    <p>In Regionen, in denen eine Einwilligung erforderlich ist (z. B. EWR, Vereinigtes Königreich und Schweiz), wird Firebase Analytics nicht gestartet und nichts gesendet, bis du es auf dem Einwilligungsbildschirm von Google erlaubst. Wenn du die Einwilligung über „Werbe-Einwilligung“ in den Einstellungen der App widerrufst, wird die Erfassung ab dann beendet.</p>
+    <p>Wie Google Informationen verarbeitet, erfährst du unter <a href="https://firebase.google.com/support/privacy?hl=de">Datenschutz und Sicherheit in Firebase</a>.</p>
+  </section>
+
+  <section>
+    <h2>Was auf dem Gerät gespeichert wird</h2>
+    <p>Folgendes wird auf deinem Gerät gespeichert. Die für Tausch und Einladungen nötigen Informationen werden wie oben beschrieben auf dem Server verarbeitet.</p>
+    <ul>
+      <li>Deine selbst gemachten Squishys (Form, Sorte, Gesicht, Glitzer und Name) und deine Sammlung</li>
+      <li>Gacha-Ergebnisse und die Anzahl deiner Tickets und Splitter</li>
+      <li>Einstellungen wie Ton und Vibration</li>
+    </ul>
+    <p>Der Authentifizierungswert für Tausch und Einladungen wird im iOS-Schlüsselbund gespeichert und kann auch nach dem Löschen der App erhalten bleiben. Diese App hat keine Funktion, um den Spielfortschritt mit einer eigenen Cloud zu synchronisieren.</p>
+  </section>
+
+  <section>
+    <h2>In-App-Käufe</h2>
+    <p>Käufe von Tickets, Starterpaket, Saison-Sets und Mitternachtssnack-Tablett erfolgen über den App Store von Apple, und Apple verarbeitet die Zahlungsinformationen. Die zum Bereitstellen deines Kaufs nötigen Transaktionsdaten werden in der App verarbeitet.
+      Der Entwickler erhält keine Zahlungsinformationen wie Kreditkartendaten.
+      Wie Apple Informationen verarbeitet, erfährst du in der <a href="https://www.apple.com/legal/privacy/de-ww/">Datenschutzrichtlinie von Apple</a>.</p>
+  </section>
+
+  <section>
+    <h2>Teilen</h2>
+    <p>Wenn du auf „Teilen“ tippst, öffnet sich das Teilen-Menü des iPhone. Mit wem oder über welchen Dienst du Squishy-Bilder, Einladungscodes usw. teilst, wählst du selbst.
+      Geteilte Inhalte werden nach den Bedingungen der gewählten App bzw. des Dienstes behandelt. Das Ziel wird nicht an die Server von SQUISH LAB gesendet.</p>
+  </section>
+
+  <section>
+    <h2>Nutzung durch Kinder</h2>
+    <p>Tausch und Einladungen, Werbung und Nutzungsanalyse verarbeiten Daten wie oben beschrieben.
+      Die Werbeinhalte sind in Google AdMob auf höchstens G (für alle Altersgruppen) begrenzt.
+      In-App-Käufe lassen sich auf dem iPhone mit „Bildschirmzeit“ oder „Kaufanfrage“ einschränken.</p>
+  </section>
+
+  <section>
+    <h2>Änderungen dieser Erklärung</h2>
+    <p>Wenn wir den Inhalt ändern, informieren wir auf dieser Seite darüber.</p>
+    <p class="muted">Erstellt am 8. Oktober 2026 / Überarbeitet am 10. Dezember 2026 (Erläuterung der Unterschiede je nach Antwort auf die Tracking-Erlaubnis aktualisiert)</p>
+  </section>
+
+  <section>
+    <h2>Kontakt</h2>
+    <p>Kontakt: <a href="mailto:cannappworks@gmail.com?subject=SQUISH%20LAB">cannappworks@gmail.com</a></p>
+  </section>
+  </article>
+
+  <article id="pt" lang="pt-BR">
+  <header class="top">
+    <h1>Política de Privacidade</h1>
+    <p class="lead">SQUISH LAB (app para iPhone)</p>
+  </header>
+
+  <section>
+    <h2>Quais informações usamos</h2>
+    <p>Não há cadastro de conta. Os recursos de troca e convite não exigem seu nome, endereço de e-mail nem acesso aos seus contatos.
+      O progresso normal do jogo é salvo no seu aparelho. Usamos servidores na Cloudflare para trocas e convites, o Google AdMob para anúncios em vídeo e o Google Firebase Analytics para estatísticas de uso.</p>
+  </section>
+
+  <section>
+    <h2>Mural de trocas</h2>
+    <p>O app cria um valor aleatório para distinguir cada usuário e o envia ao servidor para autenticação. O banco de dados do servidor não armazena o valor original, e sim um identificador convertido de forma irreversível (hash).</p>
+    <ul>
+      <li>Armazenamos o que você oferece e o que procura, o número de identificação, o horário e o status da oferta, o código (se você definir um), as trocas concluídas, os registros de recebimento e os carimbos de agradecimento predefinidos. Nas ofertas “Aleatório” e “Outro sabor OK”, também armazenamos informações sobre itens que você já tem e, por isso, não pode receber.</li>
+      <li>Para que um item trocado não seja recebido duas vezes, armazenamos um identificador dos dados salvos usados na troca. Para evitar abusos, também armazenamos informações das chaves do App Attest da Apple (como a chave pública) e o número de operações por dia.</li>
+      <li>A lista do que você pode oferecer e do que procura, enviada ao buscar ofertas, é usada para escolher candidatas; a lista dessa solicitação de busca não é armazenada no banco de dados.</li>
+    </ul>
+    <p>As ofertas públicas também são exibidas a outros usuários. Ofertas com código são exibidas a quem busca com o mesmo código. Não há recurso para enviar textos livres ou imagens à outra pessoa da troca.</p>
+  </section>
+
+  <section>
+    <h2>Convidar amigos</h2>
+    <p>Armazenamos o código de convite de 8 dígitos, os identificadores de quem convidou e de quem inseriu o código, o uso do código e o número de tentativas de inserção. Isso serve para entregar as recompensas de convite e evitar recebimentos duplicados e trotes. Os contatos do aparelho não são enviados.</p>
+    <p>Como a comunicação passa pela Cloudflare, a Cloudflare pode tratar informações de conexão, como endereços IP.
+      O app também obtém o horário do servidor para determinar o que é gratuito a cada dia. Nenhum identificador de troca ou convite é anexado a essa consulta de horário.</p>
+  </section>
+
+  <section>
+    <h2>Prazo de armazenamento no servidor e exclusão</h2>
+    <p>As ofertas de troca expiram em 14 dias. Ofertas retiradas e expiradas são excluídas gradualmente depois de passados 30 dias da atualização do status.
+      Registros como trocas concluídas e uso de códigos de convite não são excluídos automaticamente, mesmo que você apague o app, para permitir a conferência de resultados e evitar abusos. Para consultar ou excluir informações armazenadas no servidor, entre em contato pelo endereço abaixo. Não envie o valor secreto de autenticação.</p>
+  </section>
+
+  <section>
+    <h2>Publicidade (Google AdMob)</h2>
+    <p>Os anúncios em vídeo são reproduzidos somente quando você mesmo toca no botão para um sorteio extra no gacha ou no botão de vídeo para juntar tickets. Mesmo que você não escolha reproduzir, os anúncios podem ser carregados antecipadamente conforme o status do consentimento.</p>
+    <p>A cada inicialização, a verificação de consentimento do Google (User Messaging Platform) consulta se você está em uma região onde o consentimento é necessário. Nisso, o Google trata a região aproximada estimada a partir do endereço IP e informações sobre as interações com a tela de consentimento e seu funcionamento. Nas regiões em que é necessário, a tela de consentimento é exibida.</p>
+    <p>Ao carregar anúncios, o Google pode usar o endereço IP (incluindo a região aproximada estimada), identificadores como os do aparelho, interações no app, exibições e interações com anúncios, diagnósticos de falhas e desempenho etc. para veicular e medir anúncios, para análises e para prevenir fraudes.</p>
+    <p>No iOS, depois da verificação de consentimento do Google, quando você aperta e solta um squishy, ou quando toca em um botão de vídeo para preparar um anúncio novamente, pedimos a permissão de rastreamento da Apple (App Tracking Transparency), caso você ainda não tenha respondido. Os anúncios só são carregados depois que o Google permite a solicitação e essa resposta está definida. Conforme a resposta, muda o seguinte. Em ambos os casos, você pode usar todos os recursos do app.</p>
+    <ul>
+      <li><strong>Se você permitir</strong>: identificadores do aparelho, incluindo o identificador de publicidade (IDFA), dados de publicidade, interações no app e localização aproximada podem ser usados para rastreamento em apps e sites de outras empresas, para veicular e medir anúncios adequados a você.</li>
+      <li><strong>Se você não permitir ou houver restrição</strong>: o identificador de publicidade (IDFA) não é usado e são solicitados anúncios não personalizados. Mesmo nesse caso, o endereço IP, identificadores do aparelho que não sejam o de publicidade, exibições e interações com anúncios, informações de diagnóstico etc. são enviados ao Google para veiculação, controle de frequência, medição e prevenção de fraudes.</li>
+    </ul>
+    <p>Você pode alterar a permissão em Ajustes → Privacidade e Segurança → Rastreamento no iOS. Nas regiões onde o consentimento pode ser alterado, “Consentimento de anúncios” aparece nos ajustes do app.</p>
+    <p>Para saber como o Google trata as informações, consulte
+      <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">Como o Google usa informações de sites ou apps que usam os serviços dele</a>.</p>
+  </section>
+
+  <section>
+    <h2>Análise de uso (Firebase Analytics)</h2>
+    <p>Para melhorar o app, compilamos estatísticas de uso com o Firebase Analytics do Google. O app registra: a abertura da loja, o recebimento de um item comprado (item, moeda e valor), a visualização de um anúncio em vídeo até o fim (e a partir de qual botão) e a visualização da página de pré-venda.</p>
+    <p>Além disso, o Firebase Analytics coleta automaticamente um ID aleatório criado para cada app (ID da instância do app); atividades básicas como primeira abertura, número de aberturas, tempo de uso e registros de compras no app; modelo do aparelho, sistema operacional, idioma e versão do app; e a região aproximada (país ou região) estimada a partir do endereço IP.</p>
+    <p>Não enviamos ao Firebase Analytics códigos de convite, identificadores de troca, IDs de transação de compra, nomes, endereços de e-mail nem o conteúdo das suas criações. O Firebase Analytics está configurado para não enviar o identificador de publicidade (IDFA) nem o identificador de fornecedor do aparelho (IDFV). A medição automática de telas não é usada, e os resultados não são utilizados para rastreamento, veiculação de anúncios, vinculação de públicos ou personalização. O que o Firebase Analytics coleta é o mesmo, qualquer que seja sua resposta à permissão de rastreamento da Apple.</p>
+    <p>Nas regiões onde o consentimento é necessário (como EEE, Reino Unido e Suíça), o Firebase Analytics não é iniciado e nada é enviado até que você permita na tela de consentimento do Google. Se você retirar o consentimento em “Consentimento de anúncios”, nos ajustes do app, a coleta é interrompida a partir de então.</p>
+    <p>Para saber como o Google trata as informações, consulte <a href="https://firebase.google.com/support/privacy?hl=pt-br">Privacidade e segurança no Firebase</a>.</p>
+  </section>
+
+  <section>
+    <h2>O que é salvo no aparelho</h2>
+    <p>Os itens a seguir são salvos no seu aparelho. As informações necessárias para trocas e convites são tratadas no servidor, como descrito acima.</p>
+    <ul>
+      <li>Os squishies que você criou (forma, sabor, rosto, glitter e nome) e sua coleção</li>
+      <li>Resultados do gacha e a quantidade de tickets e fragmentos que você tem</li>
+      <li>Ajustes como som e vibração</li>
+    </ul>
+    <p>O valor de autenticação para trocas e convites é salvo nas Chaves do iOS e pode permanecer mesmo que você apague o app. Este app não tem recurso para sincronizar o progresso com uma nuvem própria.</p>
+  </section>
+
+  <section>
+    <h2>Compras no app</h2>
+    <p>As compras de tickets, do Pacote inicial, dos kits sazonais e da Bandeja de lanche noturno são feitas pela App Store da Apple, e a Apple processa as informações de pagamento. As informações da transação necessárias para entregar sua compra são processadas no app.
+      O desenvolvedor nunca recebe informações de pagamento, como dados de cartão de crédito.
+      Para saber como a Apple trata as informações, consulte a <a href="https://www.apple.com/legal/privacy/br/">Política de Privacidade da Apple</a>.</p>
+  </section>
+
+  <section>
+    <h2>Compartilhamento</h2>
+    <p>Ao tocar em “Compartilhar”, abre-se a folha de compartilhamento do iPhone. Você escolhe com quem ou com qual serviço compartilhar imagens de squishies, códigos de convite etc.
+      O conteúdo compartilhado é tratado conforme os termos do app ou serviço escolhido. O destino não é enviado aos servidores do SQUISH LAB.</p>
+  </section>
+
+  <section>
+    <h2>Uso por crianças</h2>
+    <p>Trocas e convites, publicidade e análise de uso tratam dados conforme explicado acima.
+      O conteúdo dos anúncios é limitado no Google AdMob à classificação G (livre para todos os públicos).
+      As compras no app podem ser restringidas com o “Tempo de Uso” ou o “Pedir para Comprar” do iPhone.</p>
+  </section>
+
+  <section>
+    <h2>Alterações nesta política</h2>
+    <p>Se o conteúdo mudar, avisaremos nesta página.</p>
+    <p class="muted">Criada em 8 de outubro de 2026 / Revisada em 10 de dezembro de 2026 (atualizada a explicação das diferenças conforme a resposta à permissão de rastreamento)</p>
+  </section>
+
+  <section>
+    <h2>Contato</h2>
+    <p>Contato: <a href="mailto:cannappworks@gmail.com?subject=SQUISH%20LAB">cannappworks@gmail.com</a></p>
+  </section>
+  </article>
 
   <nav class="links">
     <a class="button soft" href="support.html">サポート</a>
