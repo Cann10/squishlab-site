@@ -117,12 +117,13 @@
   <section id="android-ja">
     <h2>Android 版の情報の取り扱い</h2>
     <h3>対象と交換・招待</h3>
-    <p>この節は Google Play で配信する Android 版が対象です。登録・ログインはありません。交換や招待を使うと、次の情報を HTTPS で Cloudflare 上のサーバーへ送ります。交換やごほうびの受け渡しと、二重受け取りや不正の防止に使います。</p>
+    <p>この節は Google Play で配信する Android 版が対象です。登録・ログインはありません。募集の自動検索、品の交換、招待のごほうびの受け渡し、二重受け取りや不正の防止のため、次の情報を HTTPS で Cloudflare 上のサーバーへ送ります。</p>
     <ul>
       <li>端末が作る本人確認用のランダムな値と、保存データの識別子。データベースには、元の値を一方向に変換した識別子（ハッシュ）と、保存データの識別子を残します。</li>
-      <li>出す品・ほしい品、募集番号・日時・状態、数字のコード、定型スタンプ、利用・受取・操作の記録。公開の募集はほかの人に、あいことば付きの募集は同じあいことばで探した人に見えます。名前・連絡先・自由な文章は求めません。</li>
+      <li>出す品・ほしい品、募集番号・日時・状態、8 桁の招待コードと交換用の 6 桁のあいことば（数字）、定型スタンプ、利用・受取・操作の記録。公開の募集はほかの人に、あいことば付きの募集は同じあいことばで探した人に見えます。名前・連絡先・自由な文章は求めません。</li>
       <li>「おまかせ」「味ちがいも OK」で募集すると、持っている品と交換に預けた品の一覧も送って保存します。同じ品を受け取らないよう、募集を見つけた人のアプリにもその一覧を渡します。画面に一覧は出ません。</li>
-      <li>検索で送る、出せる品とほしい品の一覧は検索用にだけ使い、データベースには残しません。ほしい品に ♡ を付けると、起動時やアプリに戻った時にも自動で検索することがあります。</li>
+      <li>シール帳を開いている間は、交換を使わず ♡ を付けていない人も、45 秒に 1 回まで自動で募集を検索します。ほしい品に ♡ を付けた人は、起動時やアプリに戻った時にも自動で探します。検索時には本人確認用の値と、出せる品・受け取れる品の一覧を送ります。検索に使った一覧はデータベースに残しません。</li>
+      <li>招待コードを送った人、入力後に返事を待っている人、受け取りの報告が済んでいない人は、起動時に本人確認用の値を送り、ごほうびやお礼を自動で確認します。未報告の受け取りがあれば、その記録も送ります。</li>
     </ul>
     <h3>Google Play での購入と復元</h3>
     <p>購入機能が無効な版では購入・復元はできません。以下は購入機能が使える場合の説明です。</p>
@@ -130,8 +131,9 @@
     <h3>Play Integrity と通信</h3>
     <p>課金・交換・招待の正規アプリ確認に Google Play Integrity を使います。Google はリクエスト内容を結ぶハッシュ、パッケージ名・版・署名、Google Play のライセンス状態、端末の証明情報を処理します。返された証明を SQUISH LAB のサーバーで検証し、不正や二重処理を防ぎます。個人や端末の追跡には使いません。サーバーの時刻を確認する通信もあり、Cloudflare は IP アドレス等の接続情報を取り扱います。時刻だけのリクエストに交換・招待の識別子は付けません。</p>
     <h3>広告・同意とお子さま</h3>
+    <p>広告が無効な版では、広告の準備も広告への同意の確認も行いません。以下の広告と同意の説明は、広告が使える版が対象です。</p>
     <p>Android の広告リクエストは全員を子ども向けとして扱い、個人に合わせた広告を要求せず、AAID（Android 広告 ID）の送信を抑止する設定です。広告内容の上限は G です。広告は自分で動画ボタンを押した時だけ再生しますが、起動時から Google AdMob・UMP による広告と同意の準備を行う場合があります。Google は IP アドレスと推定地域、該当する場合は端末でログイン中のアカウントに関する識別子、アプリ・広告・同意画面の操作、クラッシュ・動作の診断情報を、広告配信・測定・分析・不正防止・同意管理のために取り扱います。子ども向け設定でも、これらの通信がすべてなくなるわけではありません。Android には Apple のトラッキング許可の質問はなく、Firebase Analytics による独自の利用計測も行いません。「広告の同意の設定」が表示される場合は、そこで選択を変更できます。保護者は Google Play や Family Link の購入承認の設定をご確認ください。</p>
-    <p>Google の SDK は分析や不正防止のために App Set ID を収集する場合があります。この ID は広告の個別化や測定には使わず、広告目的で他の端末 ID や個人情報と結び付けません。</p>
+    <p>Google の SDK は分析や不正防止のために App Set ID を収集する場合があります。当方はこの ID を広告の個別化や測定には使わず、広告目的で他の端末 ID や個人情報と結び付けません。</p>
     <h3>端末内の保存・通知・シェア</h3>
     <p>進行と設定は端末に保存し、Android の設定等に応じて OS のバックアップ対象になります。認証用の値は Keystore で保護しバックアップから除外するため、アプリの削除や機種変更で失われる場合があります。進行を SQUISH LAB 独自のクラウドに同期する機能はありません。無料ガチャのお知らせは許可した場合の端末内の予約通知で、予約日時・通知済みの日付・許可状態は端末で扱います。通知配信用のトークンをサーバーに送りません。端末の性能による画質調整も端末内です。シェアではアプリの画面の PNG を作り、Android の共有画面で自分が選んだアプリへ渡します。端末の写真一覧を読まず、SQUISH LAB のサーバーへ画像や共有先を送りません。共有先はそのサービスの規約に従って扱います。</p>
     <h3>保存期間と提供先</h3>
@@ -252,12 +254,13 @@
   <section id="android-en">
     <h2>Information handling in the Android app</h2>
     <h3>Scope, trading and invites</h3>
-    <p>This section covers Android versions distributed through Google Play. No registration or login is required. For trades and invites, we send the following over HTTPS to our servers on Cloudflare to deliver trades and rewards and prevent duplicate claims and abuse.</p>
+    <p>This section covers Android versions distributed through Google Play. No registration or login is required. For trades and invites, including automatic searches for offers, we send the following over HTTPS to our servers on Cloudflare to deliver trades and rewards and prevent duplicate claims and abuse.</p>
     <ul>
       <li>A random authentication value generated on your device and a save ID. Our database stores a one-way hash of that value and the save ID.</li>
-      <li>Offered and wanted items, offer IDs, times and status, numeric codes, preset stamps, usage, claims and action counts. Other users see public offers; only people searching with the matching code see coded offers. We do not ask for names, contacts or free text.</li>
+      <li>Offered and wanted items, offer IDs, times and status, 8-digit invite codes and 6-digit trade codes, preset stamps, usage, claims and action counts. Other users see public offers; only people searching with the matching code see coded offers. We do not ask for names, contacts or free text.</li>
       <li>With “Surprise me” or “Any flavor OK”, we also receive and store a list of items you own or have put up for trade. To prevent duplicates, we send this list to the app of anyone who finds the offer, even though the list is not displayed.</li>
-      <li>The lists of available and wanted items sent for a search are used only for matching and are not stored in the database as search data. Marking items with ♡ can trigger automatic searches at launch and when you return to the app.</li>
+      <li>Even if you have never traded and have no items marked with ♡, the app automatically searches for offers while the Sticker book is open, at most once every 45 seconds. If you mark items with ♡, the app also searches at launch and when you return to it. Searches send your authentication value and lists of items you can offer and receive. The database does not store these search lists.</li>
+      <li>If you shared an invite code, are waiting for a response after entering one or have unreported rewards, the app automatically sends your authentication value at launch to check for invite rewards and thank-you stamps. It also reports any previously unreported rewards you received.</li>
     </ul>
     <h3>Google Play purchases and restoration</h3>
     <p>You cannot make or restore purchases in versions with purchases disabled. The following applies when purchases are enabled.</p>
@@ -265,6 +268,7 @@
     <h3>Play Integrity and connections</h3>
     <p>We use Google Play Integrity to verify the app for purchases, trades and invites. Google processes a hash binding the request, package name, version, signature, Google Play license status and device attestation information. Our server verifies the returned proof to prevent abuse and duplicate processing, not to track people or devices. We also request server time. Cloudflare handles connection information such as IP addresses; time-only requests do not include trade or invite identifiers.</p>
     <h3>Advertising, consent and children</h3>
+    <p>Versions with ads disabled do not prepare ads or check for ad consent. The following information about ads and consent applies to versions with ads enabled.</p>
     <p>Android ad requests are configured as child-directed for everyone, requesting non-personalized ads and suppressing transmission of AAID, the Android advertising ID. The maximum ad content rating is G. Videos play only when you press a video button, but Google AdMob and UMP may prepare ads and consent from app startup. Google handles IP addresses and estimated region, identifiers related to accounts signed in on the device (where applicable), app, ad and consent-screen interactions, and crash and performance diagnostics for ad delivery, measurement, analytics, fraud prevention and consent management. Child-directed settings do not eliminate all such communication. Android does not request Apple tracking permission, and we do not use Firebase Analytics for our own Android usage measurement. If “Ad consent settings” appears, you can change your choices there. Parents can review purchase approval settings in Google Play or Family Link.</p>
     <p>Google’s SDK may collect the App Set ID for analytics and fraud prevention. We do not use it for ad personalization or measurement or link it to other device IDs or personal data for advertising.</p>
     <h3>Local storage, notifications and sharing</h3>
@@ -386,12 +390,13 @@
   <section id="android-zh-Hans">
     <h2>Android 版的信息处理</h2>
     <h3>适用范围、交换与邀请</h3>
-    <p>本节适用于通过 Google Play 分发的 Android 版。无需注册或登录。为完成交换、发放奖励并防止重复领取和滥用，我们会通过 HTTPS 将以下信息发送到 Cloudflare 上的服务器。</p>
+    <p>本节适用于通过 Google Play 分发的 Android 版。无需注册或登录。为自动查找征集、完成交换、发放邀请奖励并防止重复领取和滥用，我们会通过 HTTPS 将以下信息发送到 Cloudflare 上的服务器。</p>
     <ul>
       <li>设备生成的随机认证值和存档标识。数据库保存认证值经单向转换得到的哈希和存档标识。</li>
-      <li>提供与想要的物品、征集编号、时间与状态、数字代码、固定贴图以及使用、领取和操作记录。其他用户可看到公开征集；设有暗号的征集仅对用同一暗号搜索的人显示。无需提供姓名、联系人或自由输入的文字。</li>
+      <li>提供与想要的物品、征集编号、时间与状态、8 位数字邀请码和 6 位数字交换暗号、固定贴图以及使用、领取和操作记录。其他用户可看到公开征集；设有暗号的征集仅对用同一暗号搜索的人显示。无需提供姓名、联系人或自由输入的文字。</li>
       <li>发布“随便”或“不同口味也行”的征集时，我们还会接收并保存已有和已寄存用于交换的物品清单。为避免重复，清单也会传送到搜到该征集的人的应用中，但不会显示在屏幕上。</li>
-      <li>搜索时发送的可交换和想要的物品清单仅用于匹配，不作为搜索记录存入数据库。给想要的物品标记 ♡ 后，启动或返回应用时也可能自动搜索。</li>
+      <li>即使不使用交换功能，也没有给物品标记 ♡，打开贴纸册期间，应用也会自动搜索征集，每 45 秒最多一次。如果给物品标记了 ♡，启动或返回应用时也会自动搜索。搜索时会发送认证值以及可以提供和接收的物品清单。搜索用的清单不会存入数据库。</li>
+      <li>如果您分享过邀请码、输入后正在等待回复，或尚有未上报的奖励领取记录，应用会在启动时发送认证值，自动查询邀请奖励和感谢贴图，并发送尚未上报的领取记录。</li>
     </ul>
     <h3>Google Play 购买与恢复</h3>
     <p>未开放购买功能的版本无法购买或恢复购买。以下说明适用于已开放购买功能的版本。</p>
@@ -399,6 +404,7 @@
     <h3>Play Integrity 与网络连接</h3>
     <p>购买、交换与邀请使用 Google Play Integrity 验证正版应用。Google 处理绑定请求内容的哈希、包名、版本、签名、Google Play 许可状态及设备证明信息。服务器验证返回的证明以防止滥用和重复处理，不用于追踪个人或设备。应用还会查询服务器时间，Cloudflare 会处理 IP 地址等连接信息。仅查询时间的请求不附带交换或邀请标识。</p>
     <h3>广告、同意与儿童</h3>
+    <p>未启用广告的版本不会准备广告，也不会检查广告同意状态。以下关于广告和同意的说明仅适用于启用广告的版本。</p>
     <p>Android 广告请求对所有用户采用面向儿童的设置，请求非个性化广告并抑制 AAID（Android 广告 ID）的传送。广告内容等级上限为 G。只有主动点击视频按钮才会播放，但 Google AdMob 与 UMP 可能从启动时开始准备广告和同意流程。Google 会为广告投放、衡量、分析、防欺诈及同意管理处理 IP 地址和估计地区、适用时与设备上已登录账号相关的标识、应用、广告与同意界面的操作，以及崩溃和性能诊断信息。面向儿童的设置不代表完全没有这些通信。Android 不询问 Apple 跟踪许可，也不使用 Firebase Analytics 进行独立使用统计。如果显示“广告同意设置”，可在此更改选择。家长可查看 Google Play 或 Family Link 的购买批准设置。</p>
     <p>Google 的 SDK 可能会收集 App Set ID，用于分析和防欺诈。我们不将此 ID 用于广告个性化或广告效果衡量，也不为广告目的将其与其他设备 ID 或个人信息关联。</p>
     <h3>本地保存、通知与分享</h3>
@@ -520,12 +526,13 @@
   <section id="android-zh-Hant">
     <h2>Android 版的資訊處理</h2>
     <h3>適用範圍、交換與邀請</h3>
-    <p>本節適用於透過 Google Play 發布的 Android 版。無須註冊或登入。為完成交換、發放獎勵並防止重複領取和濫用，我們會透過 HTTPS 將以下資訊傳送到 Cloudflare 上的伺服器。</p>
+    <p>本節適用於透過 Google Play 發布的 Android 版。無須註冊或登入。為自動尋找徵求、完成交換、發放邀請獎勵並防止重複領取和濫用，我們會透過 HTTPS 將以下資訊傳送到 Cloudflare 上的伺服器。</p>
     <ul>
       <li>裝置產生的隨機認證值和存檔識別碼。資料庫儲存認證值經單向轉換得到的雜湊和存檔識別碼。</li>
-      <li>提供與想要的物品、徵求編號、時間與狀態、數字代碼、固定貼圖以及使用、領取和操作紀錄。其他使用者可看到公開徵求；設有暗號的徵求僅向用相同暗號搜尋的人顯示。無須提供姓名、聯絡人或自由輸入的文字。</li>
+      <li>提供與想要的物品、徵求編號、時間與狀態、8 位數字邀請碼和 6 位數字交換暗號、固定貼圖以及使用、領取和操作紀錄。其他使用者可看到公開徵求；設有暗號的徵求僅向用相同暗號搜尋的人顯示。無須提供姓名、聯絡人或自由輸入的文字。</li>
       <li>發布「隨便」或「不同口味也行」的徵求時，我們還會接收並儲存已擁有和已寄存供交換的物品清單。為避免重複，清單也會傳送到搜尋到該徵求的人的 App，但不會顯示在畫面上。</li>
-      <li>搜尋時傳送的可交換和想要的物品清單僅用於配對，不會作為搜尋紀錄存入資料庫。給想要的物品標記 ♡ 後，啟動或返回 App 時也可能自動搜尋。</li>
+      <li>即使不使用交換功能，也沒有給物品標記 ♡，開啟貼紙冊期間，App 也會自動搜尋徵求，每 45 秒最多一次。如果給物品標記了 ♡，啟動或返回 App 時也會自動搜尋。搜尋時會傳送認證值以及可以提供和接收的物品清單。搜尋用的清單不會存入資料庫。</li>
+      <li>如果您分享過邀請碼、輸入後正在等待回覆，或尚有未回報的獎勵領取紀錄，App 會在啟動時傳送認證值，自動查詢邀請獎勵和感謝貼圖，並傳送尚未回報的領取紀錄。</li>
     </ul>
     <h3>Google Play 購買與恢復</h3>
     <p>未開放購買功能的版本無法購買或恢復購買。以下說明適用於已開放購買功能的版本。</p>
@@ -533,6 +540,7 @@
     <h3>Play Integrity 與網路連線</h3>
     <p>購買、交換與邀請使用 Google Play Integrity 驗證正版 App。Google 處理綁定請求內容的雜湊、套件名稱、版本、簽章、Google Play 授權狀態及裝置證明資訊。伺服器驗證回傳的證明以防止濫用和重複處理，不用於追蹤個人或裝置。App 也會查詢伺服器時間，Cloudflare 會處理 IP 位址等連線資訊。僅查詢時間的請求不附帶交換或邀請識別碼。</p>
     <h3>廣告、同意與兒童</h3>
+    <p>未啟用廣告的版本不會準備廣告，也不會檢查廣告同意狀態。以下關於廣告和同意的說明僅適用於啟用廣告的版本。</p>
     <p>Android 廣告請求對所有使用者採用兒童導向設定，要求非個人化廣告並抑制 AAID（Android 廣告 ID）的傳送。廣告內容分級上限為 G。只有主動點選影片按鈕才會播放，但 Google AdMob 與 UMP 可能從啟動時開始準備廣告和同意流程。Google 為廣告投放、評估、分析、防詐欺及同意管理處理 IP 位址和推估地區、適用時與裝置上已登入帳戶相關的識別碼、App、廣告與同意畫面的操作，以及當機和效能診斷資訊。兒童導向設定不代表完全沒有這些通訊。Android 不詢問 Apple 追蹤許可，也不使用 Firebase Analytics 進行獨立使用統計。如果顯示「廣告同意設定」，可在此更改選擇。家長可查看 Google Play 或 Family Link 的購買核准設定。</p>
     <p>Google 的 SDK 可能會收集 App Set ID，用於分析和防詐欺。我們不將此 ID 用於廣告個人化或廣告成效評估，也不為廣告目的將其與其他裝置 ID 或個人資訊連結。</p>
     <h3>本機保存、通知與分享</h3>
@@ -654,12 +662,13 @@
   <section id="android-ko">
     <h2>Android 버전의 정보 처리</h2>
     <h3>범위, 교환 및 초대</h3>
-    <p>이 절은 Google Play로 배포되는 Android 버전에 적용됩니다. 가입이나 로그인은 없습니다. 교환과 보상을 제공하고 중복 수령과 악용을 막기 위해 다음 정보를 HTTPS로 Cloudflare의 서버에 보냅니다.</p>
+    <p>이 절은 Google Play로 배포되는 Android 버전에 적용됩니다. 가입이나 로그인은 없습니다. 교환 모집을 자동으로 검색하고 교환과 초대 보상을 제공하며 중복 수령과 악용을 막기 위해 다음 정보를 HTTPS로 Cloudflare의 서버에 보냅니다.</p>
     <ul>
       <li>기기가 생성한 무작위 인증 값과 저장 데이터 식별자. 데이터베이스에는 인증 값을 단방향으로 변환한 해시와 저장 데이터 식별자를 저장합니다.</li>
-      <li>내놓는 물건과 원하는 물건, 모집 번호·시간·상태, 숫자 코드, 정해진 스탬프, 이용·수령·조작 기록. 공개 모집은 다른 이용자에게, 암호가 있는 모집은 같은 암호로 검색한 사람에게 표시됩니다. 이름, 연락처, 자유 형식의 글은 요구하지 않습니다.</li>
+      <li>내놓는 물건과 원하는 물건, 모집 번호·시간·상태, 숫자 8자리 초대 코드와 숫자 6자리 교환 암호, 정해진 스탬프, 이용·수령·조작 기록. 공개 모집은 다른 이용자에게, 암호가 있는 모집은 같은 암호로 검색한 사람에게 표시됩니다. 이름, 연락처, 자유 형식의 글은 요구하지 않습니다.</li>
       <li>‘아무거나’ 또는 ‘다른 맛도 OK’로 모집하면 보유 중이거나 교환을 위해 맡긴 물건 목록도 전송하고 저장합니다. 중복을 막기 위해 이 모집을 찾은 사람의 앱에도 목록을 보내지만 화면에는 표시하지 않습니다.</li>
-      <li>검색할 때 보내는 교환 가능한 물건과 원하는 물건 목록은 검색에만 쓰고 데이터베이스에는 저장하지 않습니다. 원하는 물건에 ♡를 표시하면 앱을 시작하거나 돌아올 때도 자동으로 검색할 수 있습니다.</li>
+      <li>교환을 이용하지 않거나 ♡를 표시한 물건이 없어도 스티커북이 열려 있는 동안에는 45초에 최대 한 번 자동으로 모집을 검색합니다. ♡를 표시한 물건이 있으면 앱을 시작하거나 앱으로 돌아올 때도 자동으로 검색합니다. 검색할 때 인증 값과 내놓거나 받을 수 있는 물건의 목록을 전송합니다. 검색에 사용한 목록은 데이터베이스에 저장하지 않습니다.</li>
+      <li>초대 코드를 공유했거나 입력 후 응답을 기다리고 있거나 아직 수령 기록을 전송하지 않은 경우, 앱을 시작할 때 인증 값을 보내 초대 보상과 감사 스탬프를 자동으로 확인합니다. 전송하지 않은 수령 기록도 보냅니다.</li>
     </ul>
     <h3>Google Play 구매 및 복원</h3>
     <p>구매 기능이 꺼진 버전에서는 구매와 복원을 할 수 없습니다. 다음은 구매 기능을 사용할 수 있을 때의 설명입니다.</p>
@@ -667,8 +676,9 @@
     <h3>Play Integrity와 연결 정보</h3>
     <p>구매, 교환, 초대의 정식 앱 확인에 Google Play Integrity를 사용합니다. Google은 요청 내용을 연결하는 해시, 패키지명·버전·서명, Google Play 라이선스 상태와 기기 증명 정보를 처리합니다. 서버는 반환된 증명을 검증해 악용과 중복 처리를 막으며 개인이나 기기를 추적하는 데 사용하지 않습니다. 서버 시간도 확인하며 Cloudflare는 IP 주소 등 연결 정보를 처리합니다. 시간만 묻는 요청에는 교환·초대 식별자를 넣지 않습니다.</p>
     <h3>광고, 동의 및 어린이</h3>
+    <p>광고가 비활성화된 버전에서는 광고를 준비하거나 광고 동의 여부를 확인하지 않습니다. 다음 광고 및 동의 설명은 광고가 활성화된 버전에 적용됩니다.</p>
     <p>Android 광고 요청은 모든 이용자를 어린이 대상으로 취급하여 개인 맞춤이 아닌 광고를 요청하고 AAID(Android 광고 ID) 전송을 억제하도록 설정되어 있습니다. 광고 콘텐츠 등급 상한은 G입니다. 영상은 직접 영상 버튼을 눌러야 재생되지만 Google AdMob과 UMP는 앱 시작부터 광고와 동의를 준비할 수 있습니다. Google은 광고 제공·측정·분석·사기 방지·동의 관리를 위해 IP 주소와 추정 지역, 해당하는 경우 기기에 로그인한 계정 관련 식별자, 앱·광고·동의 화면 조작, 비정상 종료·성능 진단 정보를 처리합니다. 어린이 대상 설정이 모든 통신을 없애지는 않습니다. Android는 Apple 추적 허용을 묻지 않으며 자체 이용 통계에 Firebase Analytics를 사용하지 않습니다. ‘광고 동의 설정’이 표시되면 여기에서 선택을 바꿀 수 있습니다. 보호자는 Google Play 또는 Family Link의 구매 승인 설정을 확인해 주세요.</p>
-    <p>Google SDK는 분석과 부정행위 방지를 위해 App Set ID를 수집할 수 있습니다. 이 ID는 광고 개인화나 측정에 쓰지 않으며 광고 목적으로 다른 기기 ID 또는 개인정보와 연결하지 않습니다.</p>
+    <p>Google SDK는 분석과 부정행위 방지를 위해 App Set ID를 수집할 수 있습니다. 저희는 이 ID를 광고 개인화나 측정에 쓰지 않으며 광고 목적으로 다른 기기 ID 또는 개인정보와 연결하지 않습니다.</p>
     <h3>기기 저장, 알림 및 공유</h3>
     <p>진행과 설정은 기기에 저장되며 설정에 따라 Android OS 백업 대상이 될 수 있습니다. 인증 값은 Keystore로 보호하고 백업에서 제외하므로 앱 삭제나 기기 변경 시 사라질 수 있습니다. 자체 클라우드 진행 동기화는 제공하지 않습니다. 무료 가챠 알림은 허용한 경우 기기에서 예약하는 알림입니다. 예약 시각, 알림을 보낸 날짜와 권한 상태는 기기에서 처리하며 알림 전달 토큰을 서버에 보내지 않습니다. 기기 성능에 따른 화질 조정도 기기 내에서 합니다. 공유 시 앱 화면의 PNG를 만들어 Android 공유 화면에서 선택한 앱에 전달합니다. 사진 목록을 읽거나 이미지·공유 대상을 당사 서버에 보내지 않습니다. 공유한 내용은 선택한 서비스의 약관에 따릅니다.</p>
     <h3>보관 기간과 제공 대상</h3>
@@ -698,7 +708,7 @@
     <h1>Política de privacidad</h1>
     <p class="lead">SQUISH LAB (apps para iPhone y Android)</p>
   </header>
-  <p class="muted">Las secciones siguientes describen la app para iPhone. Para Android, consulte la sección Android al final de esta versión de idioma. <a href="#android-es">Android</a></p>
+  <p class="muted">Las secciones siguientes describen la app para iPhone. Para Android, consulta la sección Android al final de esta versión de idioma. <a href="#android-es">Android</a></p>
 
   <section>
     <h2>Qué información usamos</h2>
@@ -788,12 +798,13 @@
   <section id="android-es">
     <h2>Tratamiento de información en Android</h2>
     <h3>Alcance, intercambios e invitaciones</h3>
-    <p>Esta sección se aplica a las versiones de Android distribuidas por Google Play. No hay registro ni inicio de sesión. Para gestionar intercambios y recompensas y evitar duplicados y abusos, enviamos estos datos por HTTPS a nuestros servidores en Cloudflare:</p>
+    <p>Esta sección se aplica a las versiones de Android distribuidas por Google Play. No hay registro ni inicio de sesión. Para buscar ofertas automáticamente, gestionar intercambios y recompensas por invitación y evitar duplicados y abusos, enviamos estos datos por HTTPS a nuestros servidores en Cloudflare:</p>
     <ul>
       <li>Un valor de autenticación aleatorio generado por tu dispositivo y un identificador de partida. Guardamos en la base de datos una transformación irreversible (hash) de ese valor y el identificador de partida.</li>
-      <li>Objetos ofrecidos y deseados, números, horas y estados de las ofertas, códigos numéricos, sellos predefinidos y registros de uso, recepción y acciones. Otros usuarios ven las ofertas públicas; las que tienen código solo aparecen al buscar con ese código. No pedimos nombres, contactos ni texto libre.</li>
+      <li>Objetos ofrecidos y deseados, números, horas y estados de las ofertas, códigos de invitación de 8 dígitos y códigos de intercambio de 6 dígitos, sellos predefinidos y registros de uso, recepción y acciones. Otros usuarios ven las ofertas públicas; las que tienen código solo aparecen al buscar con ese código. No pedimos nombres, contactos ni texto libre.</li>
       <li>Con «Sorpréndeme» o «Cualquier sabor», también recibimos y guardamos la lista de objetos que tienes o has dejado en intercambio. Para evitar duplicados, enviamos la lista a la aplicación de quien encuentre tu oferta, aunque no se muestre en pantalla.</li>
-      <li>Las listas de objetos disponibles y deseados enviadas en una búsqueda solo se usan para buscar coincidencias y no se guardan en la base de datos como búsquedas. Si marcas objetos con ♡, la aplicación puede buscarlos automáticamente al iniciarse o cuando vuelves a ella.</li>
+      <li>Aunque no uses los intercambios ni marques objetos con ♡, la aplicación busca ofertas automáticamente mientras el Álbum de pegatinas esté abierto, como máximo una vez cada 45 segundos. Si marcas objetos con ♡, también busca al iniciar la aplicación o volver a ella. Cada búsqueda envía el valor de autenticación y las listas de objetos que puedes ofrecer y recibir. Estas listas de búsqueda no se guardan en la base de datos.</li>
+      <li>Si compartiste un código de invitación, esperas respuesta tras introducir uno o queda alguna recompensa recibida sin notificar, al iniciarse la aplicación envía tu valor de autenticación para comprobar automáticamente las recompensas por invitación y los sellos de agradecimiento. También comunica las recompensas recibidas que queden sin notificar.</li>
     </ul>
     <h3>Compras y restauración en Google Play</h3>
     <p>Las versiones con las compras desactivadas no permiten comprar ni restaurar compras. Lo siguiente se aplica cuando las compras están activadas.</p>
@@ -801,6 +812,7 @@
     <h3>Play Integrity y conexiones</h3>
     <p>Usamos Google Play Integrity para comprobar la app en compras, intercambios e invitaciones. Google procesa un hash que vincula la solicitud, nombre del paquete, versión, firma, licencia de Google Play y atestación del dispositivo. Nuestro servidor verifica la prueba para evitar abusos y duplicados, no para rastrear personas o dispositivos. También consultamos la hora del servidor. Cloudflare trata información de conexión como la IP; las solicitudes solo de hora no llevan identificadores de intercambio o invitación.</p>
     <h3>Publicidad, consentimiento y menores</h3>
+    <p>Las versiones con los anuncios desactivados no preparan anuncios ni comprueban el consentimiento publicitario. La siguiente información sobre anuncios y consentimiento se aplica a las versiones con anuncios activados.</p>
     <p>Todas las solicitudes de anuncios Android se configuran como dirigidas a menores, piden anuncios no personalizados y suprimen la transmisión del AAID, el ID publicitario de Android. La clasificación máxima de los anuncios es G. Los vídeos solo se reproducen al pulsar su botón, pero Google AdMob y UMP pueden preparar anuncios y consentimiento desde el inicio. Google trata IP y región estimada, identificadores de cuentas con sesión iniciada en el dispositivo (cuando corresponda), interacciones con la app, anuncios y pantalla de consentimiento y diagnósticos de fallos y rendimiento para publicidad, medición, análisis, prevención de fraude y gestión del consentimiento. La configuración infantil no elimina todas estas comunicaciones. Android no pide el permiso de rastreo de Apple ni usamos Firebase Analytics para estadísticas propias de uso en Android. Si aparece «Consentimiento de anuncios», puedes cambiar tus opciones allí. Los padres pueden revisar la aprobación de compras en Google Play o Family Link.</p>
     <p>El SDK de Google puede recopilar el App Set ID para análisis y prevención del fraude. No lo usamos para personalizar ni medir anuncios ni lo vinculamos a otros identificadores de dispositivo o datos personales con fines publicitarios.</p>
     <h3>Almacenamiento local, avisos y compartir</h3>
@@ -922,12 +934,13 @@
   <section id="android-fr">
     <h2>Traitement des informations sur Android</h2>
     <h3>Portée, échanges et invitations</h3>
-    <p>Cette section concerne les versions Android distribuées sur Google Play. Il n’y a ni inscription ni connexion. Pour assurer les échanges et les récompenses et éviter les doublons et les abus, nous envoyons par HTTPS à nos serveurs sur Cloudflare les données suivantes :</p>
+    <p>Cette section concerne les versions Android distribuées sur Google Play. Il n’y a ni inscription ni connexion. Pour rechercher automatiquement des annonces, assurer les échanges, distribuer les récompenses d’invitation et éviter les doublons et les abus, nous envoyons par HTTPS à nos serveurs sur Cloudflare les données suivantes :</p>
     <ul>
       <li>Une valeur d’authentification aléatoire créée par l’appareil et un identifiant de sauvegarde. La base de données conserve une empreinte à sens unique (hachage) de cette valeur et l’identifiant de sauvegarde.</li>
-      <li>Objets proposés et souhaités, numéros, heures et états des annonces, codes numériques, tampons prédéfinis et relevés d’utilisation, de réception et d’actions. Les autres utilisateurs voient les annonces publiques ; seules les personnes cherchant avec le bon code voient les annonces protégées. Nous ne demandons ni nom, ni coordonnées, ni texte libre.</li>
+      <li>Objets proposés et souhaités, numéros, heures et états des annonces, codes d’invitation à 8 chiffres et codes d’échange à 6 chiffres, tampons prédéfinis et relevés d’utilisation, de réception et d’actions. Les autres utilisateurs voient les annonces publiques ; seules les personnes cherchant avec le bon code voient les annonces protégées. Nous ne demandons ni nom, ni coordonnées, ni texte libre.</li>
       <li>Avec « Au choix » ou « Autre parfum OK », nous recevons et conservons aussi la liste des objets en votre possession ou déposés pour échange. Pour éviter les doublons, nous la transmettons à l’application de toute personne qui trouve l’annonce, sans l’afficher à l’écran.</li>
-      <li>Les listes d’objets disponibles et souhaités envoyées lors d’une recherche servent uniquement à trouver des correspondances et ne sont pas enregistrées en base comme recherches. Si vous marquez des objets avec ♡, la recherche peut aussi se lancer automatiquement au démarrage et au retour dans l’application.</li>
+      <li>Même si vous n’utilisez pas les échanges et ne marquez aucun objet d’un ♡, l’application recherche automatiquement des annonces tant que l’Album d’autocollants est ouvert, au maximum une fois toutes les 45 secondes. Si vous marquez des objets d’un ♡, elle effectue aussi une recherche au lancement et quand vous y revenez. Chaque recherche transmet la valeur d’authentification et les listes des objets que vous pouvez proposer et recevoir. Ces listes de recherche ne sont pas conservées en base.</li>
+      <li>Si vous avez partagé un code d’invitation, si vous attendez une réponse après en avoir saisi un ou si le serveur n’a pas encore été informé de la réception d’une récompense, l’application envoie votre valeur d’authentification au démarrage pour vérifier automatiquement les récompenses d’invitation et les tampons de remerciement. Elle transmet aussi les confirmations de réception en attente.</li>
     </ul>
     <h3>Achats Google Play et restauration</h3>
     <p>Les versions où les achats sont désactivés ne permettent ni achat ni restauration. Les précisions suivantes concernent les versions où les achats sont activés.</p>
@@ -935,6 +948,7 @@
     <h3>Play Integrity et connexions</h3>
     <p>Nous utilisons Google Play Integrity pour vérifier l’app lors des achats, échanges et invitations. Google traite un hachage liant la requête, le nom du package, la version, la signature, la licence Google Play et l’attestation de l’appareil. Notre serveur vérifie la preuve pour prévenir abus et doublons, sans suivre les personnes ou appareils. Nous demandons aussi l’heure du serveur. Cloudflare traite notamment l’adresse IP ; les requêtes portant uniquement sur l’heure ne contiennent pas les identifiants d’échange ou d’invitation.</p>
     <h3>Publicité, consentement et enfants</h3>
+    <p>Lorsque la publicité est désactivée, l’application ne prépare pas de publicités et ne vérifie pas le consentement publicitaire. Les explications suivantes sur la publicité et le consentement concernent les versions avec publicité.</p>
     <p>Toutes les requêtes publicitaires Android sont configurées comme destinées aux enfants : publicités non personnalisées et suppression de la transmission de l’AAID, l’identifiant publicitaire Android. La classification maximale est G. Les vidéos ne sont lues qu’après appui sur leur bouton, mais Google AdMob et UMP peuvent préparer publicité et consentement dès le démarrage. Google traite l’IP, la région estimée, des identifiants associés aux comptes connectés sur l’appareil (le cas échéant), les interactions avec l’app, les publicités et le consentement, ainsi que les diagnostics de plantage et de performance pour la diffusion, la mesure, l’analyse, la prévention de fraude et le consentement. Le réglage enfant ne supprime pas toutes ces communications. Android ne demande pas l’autorisation de suivi Apple et nous n’utilisons pas Firebase Analytics pour nos propres statistiques Android. Si « Consentement publicitaire » s’affiche, vous pouvez y modifier vos choix. Les parents peuvent consulter l’approbation des achats dans Google Play ou Family Link.</p>
     <p>Le SDK de Google peut recueillir l’App Set ID pour l’analyse et la prévention de la fraude. Nous ne l’utilisons ni pour personnaliser les publicités ni pour en mesurer les résultats, et ne l’associons pas à d’autres identifiants d’appareil ou données personnelles à des fins publicitaires.</p>
     <h3>Stockage local, notifications et partage</h3>
@@ -966,7 +980,7 @@
     <h1>Datenschutzerklärung</h1>
     <p class="lead">SQUISH LAB (iPhone- und Android-Apps)</p>
   </header>
-  <p class="muted">Die folgenden Abschnitte beschreiben die iPhone-App. Für Android lesen Sie den Android-Abschnitt am Ende dieser Sprachfassung. <a href="#android-de">Android</a></p>
+  <p class="muted">Die folgenden Abschnitte beschreiben die iPhone-App. Für Android lies den Android-Abschnitt am Ende dieser Sprachfassung. <a href="#android-de">Android</a></p>
 
   <section>
     <h2>Welche Informationen wir verwenden</h2>
@@ -1056,12 +1070,13 @@
   <section id="android-de">
     <h2>Datenverarbeitung in der Android-App</h2>
     <h3>Geltungsbereich, Tausch und Einladungen</h3>
-    <p>Dieser Abschnitt gilt für Android-Versionen aus Google Play. Es gibt keine Registrierung oder Anmeldung. Für Tausch und Belohnungen sowie zum Schutz vor doppelter Ausgabe und Missbrauch senden wir folgende Daten per HTTPS an unsere Server bei Cloudflare:</p>
+    <p>Dieser Abschnitt gilt für Android-Versionen aus Google Play. Es gibt keine Registrierung oder Anmeldung. Für die automatische Angebotssuche, den Tausch und Einladungsbelohnungen sowie zum Schutz vor doppelter Ausgabe und Missbrauch senden wir folgende Daten per HTTPS an unsere Server bei Cloudflare:</p>
     <ul>
       <li>Einen auf dem Gerät erzeugten zufälligen Authentifizierungswert und eine Spielstandkennung. Die Datenbank speichert einen Einweg-Hash dieses Werts und die Spielstandkennung.</li>
-      <li>Angebotene und gewünschte Gegenstände, Angebotsnummern, Zeiten und Status, Zahlencodes, vorgegebene Stempel sowie Nutzungs-, Empfangs- und Aktionsdaten. Öffentliche Angebote sehen andere Nutzer, Angebote mit Code nur Personen, die mit diesem Code suchen. Wir verlangen keine Namen, Kontaktdaten oder Freitexte.</li>
+      <li>Angebotene und gewünschte Gegenstände, Angebotsnummern, Zeiten und Status, 8-stellige Einladungscodes und 6-stellige Tauschcodes aus Ziffern, vorgegebene Stempel sowie Nutzungs-, Empfangs- und Aktionsdaten. Öffentliche Angebote sehen andere Nutzer, Angebote mit Code nur Personen, die mit diesem Code suchen. Wir verlangen keine Namen, Kontaktdaten oder Freitexte.</li>
       <li>Bei „Egal“ oder „Andere Sorte OK“ erhalten und speichern wir auch eine Liste der Gegenstände, die du besitzt oder zum Tausch hinterlegt hast. Um doppelte Gegenstände zu vermeiden, senden wir diese Liste auch an die App aller Personen, die dein Angebot finden. Auf dem Bildschirm erscheint sie nicht.</li>
-      <li>Die zur Suche übermittelten Listen verfügbarer und gewünschter Gegenstände dienen nur dem Abgleich und werden nicht als Suchdaten in der Datenbank gespeichert. Wenn du Wünsche mit ♡ markierst, kann die Suche auch beim Start und bei der Rückkehr in die App automatisch erfolgen.</li>
+      <li>Auch wenn du nicht tauschst und nichts mit ♡ markiert hast, sucht die App bei geöffnetem Stickeralbum automatisch nach Angeboten, höchstens einmal alle 45 Sekunden. Hast du Gegenstände mit ♡ markiert, sucht sie auch beim Start und bei der Rückkehr in die App. Bei jeder Suche übermittelt sie den Authentifizierungswert und die Listen der Gegenstände, die du anbieten und erhalten kannst. Diese Suchlisten werden nicht in der Datenbank gespeichert.</li>
+      <li>Wenn du einen Einladungscode geteilt hast, nach der Eingabe auf eine Antwort wartest oder der Erhalt einer Belohnung noch nicht gemeldet wurde, sendet die App beim Start deinen Authentifizierungswert, um automatisch Einladungsbelohnungen und Dankesstempel zu prüfen. Sie meldet auch den bisher nicht gemeldeten Erhalt von Belohnungen.</li>
     </ul>
     <h3>Google-Play-Käufe und Wiederherstellung</h3>
     <p>Bei deaktivierter Kauffunktion sind weder Käufe noch deren Wiederherstellung möglich. Die folgenden Angaben gelten bei aktivierter Kauffunktion.</p>
@@ -1069,6 +1084,7 @@
     <h3>Play Integrity und Verbindungen</h3>
     <p>Wir nutzen Google Play Integrity zur App-Prüfung bei Käufen, Tausch und Einladungen. Google verarbeitet einen die Anfrage bindenden Hash, Paketname, Version, Signatur, Google-Play-Lizenzstatus und Geräteattestierung. Unser Server prüft den Nachweis gegen Missbrauch und doppelte Verarbeitung, nicht zur Verfolgung von Personen oder Geräten. Außerdem fragen wir die Serverzeit ab. Cloudflare verarbeitet Verbindungsdaten wie IP-Adressen; reine Zeitanfragen enthalten keine Tausch- oder Einladungskennungen.</p>
     <h3>Werbung, Einwilligung und Kinder</h3>
+    <p>Bei deaktivierter Werbung bereitet die App keine Werbung vor und prüft keine Werbeeinwilligung. Die folgenden Angaben zu Werbung und Einwilligung gelten für Versionen mit aktivierter Werbung.</p>
     <p>Alle Android-Werbeanfragen sind als an Kinder gerichtet konfiguriert, fordern nicht personalisierte Werbung an und unterdrücken die Übertragung der AAID, der Android-Werbe-ID. Die maximale Inhaltsbewertung ist G. Videos starten nur nach Drücken einer Videotaste; Google AdMob und UMP können Werbung und Einwilligung jedoch ab App-Start vorbereiten. Google verarbeitet IP und geschätzte Region, gegebenenfalls Kennungen von auf dem Gerät angemeldeten Konten, App-, Werbe- und Einwilligungsinteraktionen sowie Absturz- und Leistungsdiagnosen für Auslieferung, Messung, Analyse, Betrugsprävention und Einwilligungsverwaltung. Die Kindereinstellung verhindert nicht jede Kommunikation. Android fragt keine Apple-Tracking-Erlaubnis ab und wir verwenden Firebase Analytics nicht für eigene Android-Nutzungsstatistiken. Wenn „Werbe-Einwilligung“ angezeigt wird, kannst du dort deine Auswahl ändern. Eltern können Kaufgenehmigungen in Google Play oder Family Link prüfen.</p>
     <p>Das Google SDK kann die App Set ID zur Analyse und Betrugsprävention erfassen. Wir verwenden sie weder zur Personalisierung noch zur Messung von Werbung und verknüpfen sie zu Werbezwecken nicht mit anderen Gerätekennungen oder personenbezogenen Daten.</p>
     <h3>Lokale Daten, Benachrichtigungen und Teilen</h3>
@@ -1190,12 +1206,13 @@
   <section id="android-pt">
     <h2>Tratamento de informações no Android</h2>
     <h3>Escopo, trocas e convites</h3>
-    <p>Esta seção se aplica às versões Android distribuídas pelo Google Play. Não há cadastro nem login. Para realizar trocas, entregar recompensas e evitar duplicidade e abuso, enviamos os seguintes dados por HTTPS aos nossos servidores na Cloudflare:</p>
+    <p>Esta seção se aplica às versões Android distribuídas pelo Google Play. Não há cadastro nem login. Para buscar ofertas automaticamente, realizar trocas, entregar recompensas de convite e evitar duplicidade e abuso, enviamos os seguintes dados por HTTPS aos nossos servidores na Cloudflare:</p>
     <ul>
       <li>Um valor aleatório de autenticação gerado pelo aparelho e um identificador do progresso salvo. O banco de dados armazena uma transformação irreversível (hash) desse valor e o identificador do progresso salvo.</li>
-      <li>Itens oferecidos e desejados, números, horários e estados das ofertas, códigos numéricos, carimbos predefinidos e registros de uso, recebimento e ações. Outros usuários veem ofertas públicas; as ofertas com código só aparecem para quem pesquisar com o mesmo código. Não pedimos nomes, contatos nem texto livre.</li>
+      <li>Itens oferecidos e desejados, números, horários e estados das ofertas, códigos de convite de 8 dígitos e códigos de troca de 6 dígitos, carimbos predefinidos e registros de uso, recebimento e ações. Outros usuários veem ofertas públicas; as ofertas com código só aparecem para quem pesquisar com o mesmo código. Não pedimos nomes, contatos nem texto livre.</li>
       <li>Nas ofertas com “Qualquer um” ou “Outro sabor OK”, também recebemos e guardamos a lista dos itens que você tem ou deixou para troca. Para evitar duplicatas, enviamos essa lista ao app de quem encontrar a oferta, sem exibi-la na tela.</li>
-      <li>As listas de itens disponíveis e desejados enviadas na busca só servem para encontrar ofertas e não são salvas como dados de busca no banco. Se você marcar itens com ♡, o app também poderá pesquisar automaticamente ao abrir ou quando você voltar a ele.</li>
+      <li>Mesmo que você não faça trocas nem marque itens com ♡, o app busca ofertas automaticamente enquanto o Álbum de adesivos está aberto, no máximo uma vez a cada 45 segundos. Se você marcar itens com ♡, ele também busca ao iniciar ou quando você volta ao app. A cada busca, envia o valor de autenticação e as listas de itens que você pode oferecer e receber. Essas listas de busca não são salvas no banco de dados.</li>
+      <li>Se você compartilhou um código de convite, aguarda uma resposta após inserir um código ou recebeu recompensas ainda não informadas ao servidor, o app envia seu valor de autenticação ao iniciar para verificar automaticamente as recompensas de convite e os carimbos de agradecimento. Também informa os recebimentos que ainda não foram comunicados.</li>
     </ul>
     <h3>Compras e restauração no Google Play</h3>
     <p>Nas versões com compras desativadas, não é possível comprar nem restaurar compras. O texto a seguir vale quando as compras estão ativadas.</p>
@@ -1203,6 +1220,7 @@
     <h3>Play Integrity e conexões</h3>
     <p>Usamos o Google Play Integrity para verificar o app em compras, trocas e convites. O Google processa um hash que vincula a solicitação, nome do pacote, versão, assinatura, licença do Google Play e atestação do aparelho. Nosso servidor verifica a prova para prevenir abuso e processamento duplicado, não para rastrear pessoas ou aparelhos. Também consultamos a hora do servidor. A Cloudflare trata dados de conexão como o IP; solicitações apenas de horário não incluem identificadores de troca ou convite.</p>
     <h3>Anúncios, consentimento e crianças</h3>
+    <p>Nas versões com anúncios desativados, o app não prepara anúncios nem verifica o consentimento para anúncios. As informações a seguir sobre anúncios e consentimento valem para as versões com anúncios ativados.</p>
     <p>Todas as solicitações de anúncios Android são configuradas como dirigidas a crianças, pedem anúncios não personalizados e suprimem a transmissão do AAID, o ID de publicidade Android. A classificação máxima de conteúdo é G. Vídeos só são reproduzidos quando você aperta o botão, mas Google AdMob e UMP podem preparar anúncios e consentimento desde a abertura do app. O Google trata IP e região estimada, identificadores de contas conectadas no aparelho (quando aplicável), interações com app, anúncios e consentimento, e diagnósticos de falhas e desempenho para veiculação, medição, análise, prevenção de fraude e gestão do consentimento. A configuração infantil não elimina todas essas comunicações. Android não pede a permissão de rastreamento da Apple e não usamos Firebase Analytics para estatísticas próprias de uso no Android. Se aparecer “Consentimento de anúncios”, você poderá alterar suas escolhas nessa opção. Responsáveis podem conferir a aprovação de compras no Google Play ou Family Link.</p>
     <p>O SDK do Google pode coletar o App Set ID para análise e prevenção de fraudes. Não usamos esse ID para personalizar ou medir anúncios nem o associamos a outros IDs do aparelho ou dados pessoais para fins publicitários.</p>
     <h3>Armazenamento local, notificações e compartilhamento</h3>
