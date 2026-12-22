@@ -123,11 +123,14 @@
       <li>出す品・ほしい品、募集番号・日時・状態、8 桁の招待コードと交換用の 6 桁のあいことば（数字）、定型スタンプ、利用・受取・操作の記録。公開の募集はほかの人に、あいことば付きの募集は同じあいことばで探した人に見えます。名前・連絡先・自由な文章は求めません。</li>
       <li>「おまかせ」「味ちがいも OK」で募集すると、持っている品と交換に預けた品の一覧も送って保存します。同じ品を受け取らないよう、募集を見つけた人のアプリにもその一覧を渡します。画面に一覧は出ません。</li>
       <li>シール帳を開いている間は、交換を使わず ♡ を付けていない人も、45 秒に 1 回まで自動で募集を検索します。ほしい品に ♡ を付けた人は、起動時やアプリに戻った時にも自動で探します。検索時には本人確認用の値と、出せる品・受け取れる品の一覧を送ります。検索に使った一覧はデータベースに残しません。</li>
-      <li>招待コードを送った人、入力後に返事を待っている人、受け取りの報告が済んでいない人は、起動時に本人確認用の値を送り、ごほうびやお礼を自動で確認します。未報告の受け取りがあれば、その記録も送ります。</li>
+      <li>招待コードの共有を始めると、アプリはその操作を端末に記録します。共有画面を開いて取り消しただけでも、次回以降の起動時に自動確認の対象になります。入力したコードの確認結果を待っている場合や、受け取ったごほうびの報告が済んでいない場合も同じです。</li>
+      <li>この確認では、起動時に一度、本人確認用の値をサーバーに送り、招待のごほうびとお礼のスタンプを確認します。未報告の受け取りがあれば、コードを入力した側のごほうびを受け取ったかどうかと、招待した側として何人分のごほうびを受け取ったかを送ります。受取報告には本人確認用の値と、正規のアプリであることを示す Google Play Integrity の証明も添えます。</li>
     </ul>
+    <p>招待コードを共有する時は、Android の共有画面で選んだアプリに、コードと Google Play のリンクを含む文を渡します。共有画面が開かない時は、代わりにクリップボードへのコピーを試みます。共有先を選ばずに閉じた場合、相手に招待は送られず、自動コピーも行いません。</p>
     <h3>Google Play での購入と復元</h3>
     <p>購入機能が無効な版では購入・復元はできません。以下は購入機能が使える場合の説明です。</p>
     <p>支払いは Google Play が処理し、開発者はカード番号や Google アカウントのメールを取得しません。商品 ID・購入トークン・認証用の値・正規アプリの証明をサーバーへ送り、Google に購入を確認します。Google には認証用の値そのものではなく、一方向に変換した識別子を渡します。サーバーには購入トークンのハッシュ、現在の持ち主のハッシュ、商品、状態、日時を保存します。セットの移動に対応した版では、復元を頼んだ時や、購入しようとして Google Play から「すでに持っている」と通知された時に、確認後に持ち主が変わることがあります。30 日に 5 回までに制限するため、移動回数と集計開始時刻も保存します。前の持ち主の履歴は残しません。購入トークン・注文番号・証明トークンの原文はサーバーのデータベースに保存しません。</p>
+    <p>購入前に正規のアプリかどうかを確認します。起動時やアプリに戻った時にも、Google Play に残っている購入を自動で確認し、処理が必要な購入があれば上記と同じ情報をサーバーに送ります。</p>
     <h3>Play Integrity と通信</h3>
     <p>課金・交換・招待の正規アプリ確認に Google Play Integrity を使います。Google はリクエスト内容を結ぶハッシュ、パッケージ名・版・署名、Google Play のライセンス状態、端末の証明情報を処理します。返された証明を SQUISH LAB のサーバーで検証し、不正や二重処理を防ぎます。個人や端末の追跡には使いません。サーバーの時刻を確認する通信もあり、Cloudflare は IP アドレス等の接続情報を取り扱います。時刻だけのリクエストに交換・招待の識別子は付けません。</p>
     <h3>広告・同意とお子さま</h3>
@@ -141,7 +144,7 @@
     <p>設定によっては、IP アドレスや証明を含む通信ヘッダーが Cloudflare のログに最長 7 日間、削除した記録が復旧用の控えに最長 30 日間残る場合があります。</p>
     <h3 id="android-ja-deletion">Android 版：データの確認・削除を頼む方法</h3>
     <p>Android 版のサーバーデータの確認・削除を希望する場合は、件名を「SQUISH LAB Android データ削除」として <a href="mailto:tzw000008@gmail.com?subject=SQUISH%20LAB%20Android%20%E3%83%87%E3%83%BC%E3%82%BF%E5%89%8A%E9%99%A4">tzw000008@gmail.com</a> へご連絡ください。アプリの版、分かる範囲で招待コードや交換した品と日時、購入に関する依頼なら購入日時などをお知らせください。本人と記録を安全に照合するため、追加情報をお願いする場合があります。認証用の秘密の値、購入トークン、カード情報は送らないでください。照合できる記録、削除できる範囲、不正防止・法令等のため保持が必要な記録と理由を案内します。すべての記録の即時削除を保証するものではありません。アプリを消してもサーバーの記録は消えません。問い合わせで届くメールアドレスと本文は、回答・本人確認・依頼対応に使います。</p>
-    <p>保護者の方も、お子さまの情報の確認・削除・今後の収集の停止を同じメール窓口に依頼できます。</p>
+    <p>保護者の方も、お子さまの情報の確認・削除を同じメール窓口に依頼できます。今後の送信を止めるにはアプリを削除し、サーバーに残った記録の削除は同じ窓口にご依頼ください。</p>
     <p>提供先の説明: <a href="https://policies.google.com/privacy">Google</a> / <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <p class="muted">Android の節の改定日: 2026 年 12 月 23 日</p>
   </section>
@@ -260,11 +263,14 @@
       <li>Offered and wanted items, offer IDs, times and status, 8-digit invite codes and 6-digit trade codes, preset stamps, usage, claims and action counts. Other users see public offers; only people searching with the matching code see coded offers. We do not ask for names, contacts or free text.</li>
       <li>With “Surprise me” or “Any flavor OK”, we also receive and store a list of items you own or have put up for trade. To prevent duplicates, we send this list to the app of anyone who finds the offer, even though the list is not displayed.</li>
       <li>Even if you have never traded and have no items marked with ♡, the app automatically searches for offers while the Sticker book is open, at most once every 45 seconds. If you mark items with ♡, the app also searches at launch and when you return to it. Searches send your authentication value and lists of items you can offer and receive. The database does not store these search lists.</li>
-      <li>If you shared an invite code, are waiting for a response after entering one or have unreported rewards, the app automatically sends your authentication value at launch to check for invite rewards and thank-you stamps. It also reports any previously unreported rewards you received.</li>
+      <li>When you start sharing an invite code, the app records that action on your device. Even if you open the share sheet and cancel, the app will check automatically on subsequent launches. It also checks if you’re waiting for the result of entering a code or if a reward you received hasn’t been reported yet.</li>
+      <li>For this check, the app sends your authentication value to the server once at launch to look for invite rewards and thank-you stamps. If any rewards haven’t been reported, it sends whether you received the reward for entering a code and how many people you’ve received rewards for inviting. The report also includes your authentication value and a Google Play Integrity token to verify the app.</li>
     </ul>
+    <p>When you share an invite code, the app passes a message with the code and a Google Play link to the app you choose on the Android share sheet. If the share sheet can’t open, the app tries to copy the message to the clipboard. If you close the share sheet without choosing an app, no invitation is sent to anyone and the message isn’t copied automatically.</p>
     <h3>Google Play purchases and restoration</h3>
     <p>You cannot make or restore purchases in versions with purchases disabled. The following applies when purchases are enabled.</p>
     <p>Google Play processes payments; the developer does not receive card numbers or your Google account email. Product IDs, purchase tokens, the authentication value and app-integrity proof are sent to our server for verification with Google. Google receives only a hash of the authentication value, not the value itself. Our database stores the purchase-token hash, current owner hash, product, status and times. Versions supporting set transfers may update the owner after verification during restoration or when Google Play reports an item is already owned during a purchase attempt. They store a transfer count and window start time for a limit of five transfers in 30 days; previous owners are not kept as a history. Raw purchase tokens, order IDs and integrity tokens are not stored in our server database.</p>
+    <p>Before a purchase, we check that the app is genuine. When you start or return to the app, it automatically checks for purchases still listed in Google Play. If a purchase needs processing, the app sends the same information described above to our server.</p>
     <h3>Play Integrity and connections</h3>
     <p>We use Google Play Integrity to verify the app for purchases, trades and invites. Google processes a hash binding the request, package name, version, signature, Google Play license status and device attestation information. Our server verifies the returned proof to prevent abuse and duplicate processing, not to track people or devices. We also request server time. Cloudflare handles connection information such as IP addresses; time-only requests do not include trade or invite identifiers.</p>
     <h3>Advertising, consent and children</h3>
@@ -278,7 +284,7 @@
     <p>Depending on settings, Cloudflare logs may retain IP addresses and request headers containing integrity proof for up to 7 days, and recovery copies may retain deleted records for up to 30 days.</p>
     <h3 id="android-en-deletion">Android: How to request access or deletion</h3>
     <p>For Android server-data access or deletion, email <a href="mailto:tzw000008@gmail.com?subject=SQUISH%20LAB%20Android%20data%20deletion">tzw000008@gmail.com</a> with the subject SQUISH LAB Android data deletion. Include the app version and, if known, an invite code or the items traded and the date and time of the trade; for purchase requests, include the purchase date. We may ask for additional information to safely match you to the records. Do not send authentication secrets, purchase tokens or card information. We explain which records can be located and deleted, and which must be retained for fraud prevention, legal or similar reasons. Immediate deletion of every record is not guaranteed. Uninstalling does not delete server records. Email addresses and messages received through support are used to respond, verify the request and handle it.</p>
-    <p>Parents and guardians can use the same email address to request access to or deletion of their child’s data, or to stop further collection.</p>
+    <p>Parents and guardians can also use the same email address to request access to or deletion of their child’s data. To stop future transmissions, uninstall the app. To request deletion of records remaining on our server, email the same address.</p>
     <p>Recipient policies: <a href="https://policies.google.com/privacy">Google</a> / <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <p class="muted">Android section revised: December 23, 2026</p>
   </section>
@@ -396,11 +402,14 @@
       <li>提供与想要的物品、征集编号、时间与状态、8 位数字邀请码和 6 位数字交换暗号、固定贴图以及使用、领取和操作记录。其他用户可看到公开征集；设有暗号的征集仅对用同一暗号搜索的人显示。无需提供姓名、联系人或自由输入的文字。</li>
       <li>发布“随便”或“不同口味也行”的征集时，我们还会接收并保存已有和已寄存用于交换的物品清单。为避免重复，清单也会传送到搜到该征集的人的应用中，但不会显示在屏幕上。</li>
       <li>即使不使用交换功能，也没有给物品标记 ♡，打开贴纸册期间，应用也会自动搜索征集，每 45 秒最多一次。如果给物品标记了 ♡，启动或返回应用时也会自动搜索。搜索时会发送认证值以及可以提供和接收的物品清单。搜索用的清单不会存入数据库。</li>
-      <li>如果您分享过邀请码、输入后正在等待回复，或尚有未上报的奖励领取记录，应用会在启动时发送认证值，自动查询邀请奖励和感谢贴图，并发送尚未上报的领取记录。</li>
+      <li>开始分享邀请码时，应用会在设备上记录这一操作。即使您只是打开分享界面后取消，应用也会在之后每次启动时自动查询。如果您正在等待输入邀请码后的验证结果，或有已领取但尚未上报的奖励，应用也会自动查询。</li>
+      <li>查询时，应用会在启动时向服务器发送一次认证值，查看邀请奖励和感谢印章。如有尚未上报的领取记录，应用会发送您是否已领取输入邀请码的奖励，以及您作为邀请人已领取了多少人的邀请奖励。上报时还会附上认证值和用于验证应用的 Google Play Integrity 令牌。</li>
     </ul>
+    <p>分享邀请码时，应用会将包含邀请码和 Google Play 链接的文字传给您在 Android 分享界面中选择的应用。如果无法打开分享界面，应用会尝试将这段文字复制到剪贴板。如果您未选择应用就关闭分享界面，邀请不会发送给任何人，应用也不会自动复制这段文字。</p>
     <h3>Google Play 购买与恢复</h3>
     <p>未开放购买功能的版本无法购买或恢复购买。以下说明适用于已开放购买功能的版本。</p>
     <p>付款由 Google Play 处理，开发者不接收银行卡号或 Google 账号邮箱。商品 ID、购买令牌、认证值及应用完整性证明会发送至服务器，由 Google 验证购买。对于认证值，Google 只会收到哈希标识，不会收到原值。数据库保存购买令牌的哈希、当前持有者的哈希、商品、状态与时间。在支持套装转移的版本中，恢复购买时，或尝试购买时 Google Play 提示已拥有该物品时，系统可能会在验证后更新持有者，并保存转移次数与计数起始时间，用于执行 30 天最多 5 次的限制，不保留前持有者历史。服务器数据库不保存购买令牌、订单号或完整性令牌原文。</p>
+    <p>购买前，我们会验证应用是否为正版。启动或返回应用时，应用还会自动检查 Google Play 中保留的购买记录。如有需要处理的购买，应用会将上述相同信息发送到我们的服务器。</p>
     <h3>Play Integrity 与网络连接</h3>
     <p>购买、交换与邀请使用 Google Play Integrity 验证正版应用。Google 处理绑定请求内容的哈希、包名、版本、签名、Google Play 许可状态及设备证明信息。服务器验证返回的证明以防止滥用和重复处理，不用于追踪个人或设备。应用还会查询服务器时间，Cloudflare 会处理 IP 地址等连接信息。仅查询时间的请求不附带交换或邀请标识。</p>
     <h3>广告、同意与儿童</h3>
@@ -412,9 +421,9 @@
     <h3>保存期限与接收方</h3>
     <p>交换征集在 14 天后到期，取消或到期的征集会在状态更新满 30 天后逐步删除。已完成的交换（包括存档标识及征集所附的物品清单）、每日发布征集、接受交换和输入邀请码的次数、邀请和领取记录、购买与退款记录、转移次数和时间目前没有固定的自动删除期限，用于结果核对和防止滥用。防止证明重复使用的哈希约 150 秒后失效，并在后续处理时删除。Google 的广告、同意、购买和 Integrity 信息及 Cloudflare 的连接信息适用各公司的政策与保存条件，并非统一期限。主要接收方为上述 Google、Cloudflare、搜到征集的用户的应用及您选择的分享服务。</p>
     <p>根据设置，Cloudflare 日志可能保留 IP 地址和含有完整性证明的请求标头最多 7 天，恢复用备份可能保留已删除的记录最多 30 天。</p>
-    <h3 id="android-zh-Hans-deletion">Android: 如何申请查看或删除数据</h3>
+    <h3 id="android-zh-Hans-deletion">Android：如何申请查看或删除数据</h3>
     <p>如需查看或删除 Android 版服务器数据，请以 SQUISH LAB Android 数据删除为主题发送邮件至 <a href="mailto:tzw000008@gmail.com?subject=SQUISH%20LAB%20Android%20%E6%95%B0%E6%8D%AE%E5%88%A0%E9%99%A4">tzw000008@gmail.com</a>。请提供应用版本，以及您知道的邀请代码或交换的物品和日期时间；涉及购买时请提供购买日期。为安全核对记录，可能需要补充信息。请勿发送认证秘密值、购买令牌或银行卡信息。我们会说明可查找、可删除的记录，以及因防欺诈、法律等原因需要保留的记录和理由，不保证立即删除所有记录。卸载应用不会删除服务器记录。咨询中收到的邮箱和正文用于回复、核实及处理请求。</p>
-    <p>家长或监护人可通过同一邮箱申请查看、删除孩子的信息或停止今后收集这些信息。</p>
+    <p>家长或监护人也可以通过同一邮箱申请查看或删除孩子的信息。要停止今后的数据发送，请卸载应用。如需删除服务器上保留的记录，请通过同一邮箱提出申请。</p>
     <p>接收方政策：<a href="https://policies.google.com/privacy">Google</a> / <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <p class="muted">Android 章节修订日期：2026 年 12 月 23 日</p>
   </section>
@@ -532,11 +541,14 @@
       <li>提供與想要的物品、徵求編號、時間與狀態、8 位數字邀請碼和 6 位數字交換暗號、固定貼圖以及使用、領取和操作紀錄。其他使用者可看到公開徵求；設有暗號的徵求僅向用相同暗號搜尋的人顯示。無須提供姓名、聯絡人或自由輸入的文字。</li>
       <li>發布「隨便」或「不同口味也行」的徵求時，我們還會接收並儲存已擁有和已寄存供交換的物品清單。為避免重複，清單也會傳送到搜尋到該徵求的人的 App，但不會顯示在畫面上。</li>
       <li>即使不使用交換功能，也沒有給物品標記 ♡，開啟貼紙冊期間，App 也會自動搜尋徵求，每 45 秒最多一次。如果給物品標記了 ♡，啟動或返回 App 時也會自動搜尋。搜尋時會傳送認證值以及可以提供和接收的物品清單。搜尋用的清單不會存入資料庫。</li>
-      <li>如果您分享過邀請碼、輸入後正在等待回覆，或尚有未回報的獎勵領取紀錄，App 會在啟動時傳送認證值，自動查詢邀請獎勵和感謝貼圖，並傳送尚未回報的領取紀錄。</li>
+      <li>開始分享邀請碼時，App 會在裝置上記錄這項操作。即使您只是開啟分享畫面後取消，App 也會在之後每次啟動時自動查詢。如果您正在等待輸入邀請碼後的驗證結果，或有已領取但尚未回報的獎勵，App 也會自動查詢。</li>
+      <li>查詢時，App 會在啟動時向伺服器傳送一次驗證值，查看邀請獎勵和感謝印章。如有尚未回報的領取紀錄，App 會傳送您是否已領取輸入邀請碼的獎勵，以及您身為邀請人已領取了多少人的邀請獎勵。回報時也會附上驗證值和用於驗證 App 的 Google Play Integrity 權杖。</li>
     </ul>
+    <p>分享邀請碼時，App 會將包含邀請碼和 Google Play 連結的文字傳給您在 Android 分享畫面中選擇的 App。若無法開啟分享畫面，App 會嘗試將這段文字複製到剪貼簿。如果您未選擇 App 就關閉分享畫面，邀請不會傳送給任何人，App 也不會自動複製這段文字。</p>
     <h3>Google Play 購買與恢復</h3>
     <p>未開放購買功能的版本無法購買或恢復購買。以下說明適用於已開放購買功能的版本。</p>
     <p>付款由 Google Play 處理，開發者不接收信用卡號或 Google 帳戶電子郵件。商品 ID、購買權杖、認證值及 App 完整性證明會傳送至伺服器，由 Google 驗證購買。對於認證值，Google 只會收到雜湊識別碼，不會收到原值。資料庫儲存購買權杖的雜湊、目前持有者的雜湊、商品、狀態與時間。在支援套組轉移的版本中，恢復購買時，或嘗試購買時 Google Play 提示已擁有該物品時，系統可能會在驗證後更新持有者，並儲存轉移次數與計數起始時間，以執行 30 天最多 5 次的限制，不保留前持有者歷史。伺服器資料庫不保存購買權杖、訂單編號或完整性權杖原文。</p>
+    <p>購買前，我們會驗證 App 是否為正版。啟動或返回 App 時，App 也會自動檢查 Google Play 中保留的購買紀錄。如有需要處理的購買，App 會將上述相同資訊傳送至我們的伺服器。</p>
     <h3>Play Integrity 與網路連線</h3>
     <p>購買、交換與邀請使用 Google Play Integrity 驗證正版 App。Google 處理綁定請求內容的雜湊、套件名稱、版本、簽章、Google Play 授權狀態及裝置證明資訊。伺服器驗證回傳的證明以防止濫用和重複處理，不用於追蹤個人或裝置。App 也會查詢伺服器時間，Cloudflare 會處理 IP 位址等連線資訊。僅查詢時間的請求不附帶交換或邀請識別碼。</p>
     <h3>廣告、同意與兒童</h3>
@@ -546,11 +558,11 @@
     <h3>本機保存、通知與分享</h3>
     <p>進度與設定儲存在裝置中，並可能依設定納入 Android 系統備份。認證值由 Keystore 保護並排除備份，移除 App 或換機後可能遺失。App 不自行提供雲端進度同步。免費扭蛋提醒是取得許可後在本機預約的通知；預約時間、已通知日期和許可狀態在裝置內處理，不向伺服器傳送通知投遞權杖。依裝置效能調整畫質也僅在本機進行。分享會產生 App 畫面的 PNG，交給您在 Android 分享畫面選擇的 App。不讀取相簿，也不向本 App 伺服器傳送圖片或分享對象。分享內容依接收服務的條款處理。</p>
     <h3>保存期限與接收方</h3>
-    <p>交換徵求於 14 天後到期，取消或到期的徵求會在狀態更新滿 30 天後逐步刪除。已完成的交換（包括存檔識別碼及徵求所附的物品清單）、每日發布徵求、接受交換和輸入邀請碼的次數、邀請和領取紀錄、購買與退款紀錄、轉移次數和時間目前沒有固定的自動刪除期限，用於結果核對和防止濫用。防止證明重複使用的雜湊約 150 秒後失效，並在後續處理時刪除。Google 的廣告、同意、購買與 Integrity 資訊及 Cloudflare 的連線資訊適用各公司的政策與保存條件，並非統一期限。主要接收方為上述 Google、Cloudflare、搜尋到徵求的使用者的 App及您選擇的分享服務。</p>
+    <p>交換徵求於 14 天後到期，取消或到期的徵求會在狀態更新滿 30 天後逐步刪除。已完成的交換（包括存檔識別碼及徵求所附的物品清單）、每日發布徵求、接受交換和輸入邀請碼的次數、邀請和領取紀錄、購買與退款紀錄、轉移次數和時間目前沒有固定的自動刪除期限，用於結果核對和防止濫用。防止證明重複使用的雜湊約 150 秒後失效，並在後續處理時刪除。Google 的廣告、同意、購買與 Integrity 資訊及 Cloudflare 的連線資訊適用各公司的政策與保存條件，並非統一期限。主要接收方為上述 Google、Cloudflare、搜尋到徵求的使用者的 App 及您選擇的分享服務。</p>
     <p>視設定而定，Cloudflare 記錄檔可能保留 IP 位址和含有完整性證明的請求標頭最多 7 天，復原用備份可能保留已刪除的紀錄最多 30 天。</p>
-    <h3 id="android-zh-Hant-deletion">Android: 如何申請查看或刪除資料</h3>
+    <h3 id="android-zh-Hant-deletion">Android：如何申請查看或刪除資料</h3>
     <p>如需查看或刪除 Android 版伺服器資料，請以 SQUISH LAB Android 資料刪除為主旨寄信至 <a href="mailto:tzw000008@gmail.com?subject=SQUISH%20LAB%20Android%20%E8%B3%87%E6%96%99%E5%88%AA%E9%99%A4">tzw000008@gmail.com</a>。請提供 App 版本，以及您知道的邀請代碼或交換的物品和日期時間；涉及購買時請提供購買日期。為安全核對紀錄，可能需要補充資訊。請勿傳送認證秘密值、購買權杖或信用卡資訊。我們會說明可查找、可刪除的紀錄，以及因防詐欺、法律等原因需要保留的紀錄和理由，不保證立即刪除所有紀錄。移除 App 不會刪除伺服器紀錄。諮詢中收到的電子郵件地址和內文用於回覆、核實及處理請求。</p>
-    <p>家長或監護人可透過同一信箱申請查看、刪除孩子的資訊或停止日後收集這些資訊。</p>
+    <p>家長或監護人也可透過同一信箱申請查看或刪除孩子的資訊。如要停止日後的資料傳送，請解除安裝 App。如要刪除伺服器上保留的紀錄，請透過同一信箱提出申請。</p>
     <p>接收方政策：<a href="https://policies.google.com/privacy">Google</a> / <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <p class="muted">Android 章節修訂日期：2026 年 12 月 23 日</p>
   </section>
@@ -668,11 +680,14 @@
       <li>내놓는 물건과 원하는 물건, 모집 번호·시간·상태, 숫자 8자리 초대 코드와 숫자 6자리 교환 암호, 정해진 스탬프, 이용·수령·조작 기록. 공개 모집은 다른 이용자에게, 암호가 있는 모집은 같은 암호로 검색한 사람에게 표시됩니다. 이름, 연락처, 자유 형식의 글은 요구하지 않습니다.</li>
       <li>‘아무거나’ 또는 ‘다른 맛도 OK’로 모집하면 보유 중이거나 교환을 위해 맡긴 물건 목록도 전송하고 저장합니다. 중복을 막기 위해 이 모집을 찾은 사람의 앱에도 목록을 보내지만 화면에는 표시하지 않습니다.</li>
       <li>교환을 이용하지 않거나 ♡를 표시한 물건이 없어도 스티커북이 열려 있는 동안에는 45초에 최대 한 번 자동으로 모집을 검색합니다. ♡를 표시한 물건이 있으면 앱을 시작하거나 앱으로 돌아올 때도 자동으로 검색합니다. 검색할 때 인증 값과 내놓거나 받을 수 있는 물건의 목록을 전송합니다. 검색에 사용한 목록은 데이터베이스에 저장하지 않습니다.</li>
-      <li>초대 코드를 공유했거나 입력 후 응답을 기다리고 있거나 아직 수령 기록을 전송하지 않은 경우, 앱을 시작할 때 인증 값을 보내 초대 보상과 감사 스탬프를 자동으로 확인합니다. 전송하지 않은 수령 기록도 보냅니다.</li>
+      <li>초대 코드 공유를 시작하면 앱이 기기에 그 사실을 기록합니다. 공유 화면을 열었다가 취소해도 이후 앱을 시작할 때마다 자동으로 확인합니다. 입력한 코드의 처리 결과를 기다리고 있거나 이미 받은 보상의 수령 내역을 아직 서버에 알리지 못한 경우에도 자동으로 확인합니다.</li>
+      <li>이때 앱은 시작 시 한 번 인증 값을 서버에 보내 초대 보상과 감사 스탬프를 확인합니다. 아직 알리지 않은 수령 내역이 있으면 코드 입력 보상을 받았는지와 초대한 사람 중 몇 명에 대해 보상을 받았는지를 서버에 보냅니다. 수령 내역을 보낼 때는 인증 값과 앱을 확인하기 위한 Google Play Integrity 토큰도 함께 보냅니다.</li>
     </ul>
+    <p>초대 코드를 공유할 때는 Android 공유 화면에서 선택한 앱에 코드와 Google Play 링크가 포함된 글을 전달합니다. 공유 화면을 열 수 없으면 해당 글을 클립보드에 복사하려고 시도합니다. 앱을 선택하지 않고 공유 화면을 닫으면 누구에게도 초대가 전송되지 않으며 글도 자동으로 복사되지 않습니다.</p>
     <h3>Google Play 구매 및 복원</h3>
     <p>구매 기능이 꺼진 버전에서는 구매와 복원을 할 수 없습니다. 다음은 구매 기능을 사용할 수 있을 때의 설명입니다.</p>
     <p>결제는 Google Play가 처리하며 개발자는 카드 번호나 Google 계정 이메일을 받지 않습니다. 상품 ID, 구매 토큰, 인증 값과 앱 무결성 증명을 서버에 보내고 서버가 Google에 구매를 확인합니다. Google에는 인증 값 원문이 아닌 해시만 전달합니다. 데이터베이스에는 구매 토큰의 해시, 현재 소유자의 해시, 상품, 상태와 시간을 저장합니다. 세트 이전을 지원하는 버전에서는 복원할 때나 구매 시 Google Play가 이미 보유한 상품이라고 알릴 때 확인 후 소유자가 바뀔 수 있습니다. 30일간 5회 제한을 위해 이전 횟수와 집계 시작 시간을 저장하며 이전 소유자 이력은 남기지 않습니다. 서버 데이터베이스에는 구매 토큰, 주문 번호, 무결성 토큰 원문을 저장하지 않습니다.</p>
+    <p>구매 전에 정식 앱인지 확인합니다. 앱을 시작하거나 앱으로 돌아올 때도 Google Play에 남아 있는 구매 내역을 자동으로 확인하며, 처리할 구매가 있으면 위와 같은 정보를 서버로 보냅니다.</p>
     <h3>Play Integrity와 연결 정보</h3>
     <p>구매, 교환, 초대의 정식 앱 확인에 Google Play Integrity를 사용합니다. Google은 요청 내용을 연결하는 해시, 패키지명·버전·서명, Google Play 라이선스 상태와 기기 증명 정보를 처리합니다. 서버는 반환된 증명을 검증해 악용과 중복 처리를 막으며 개인이나 기기를 추적하는 데 사용하지 않습니다. 서버 시간도 확인하며 Cloudflare는 IP 주소 등 연결 정보를 처리합니다. 시간만 묻는 요청에는 교환·초대 식별자를 넣지 않습니다.</p>
     <h3>광고, 동의 및 어린이</h3>
@@ -686,7 +701,7 @@
     <p>설정에 따라 Cloudflare 로그에 IP 주소와 무결성 증명이 담긴 요청 헤더가 최대 7일, 복구용 사본에 삭제된 기록이 최대 30일 남을 수 있습니다.</p>
     <h3 id="android-ko-deletion">Android: 정보 확인·삭제 요청 방법</h3>
     <p>Android 서버 데이터 확인·삭제는 제목을 SQUISH LAB Android 데이터 삭제로 하여 <a href="mailto:tzw000008@gmail.com?subject=SQUISH%20LAB%20Android%20%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EC%82%AD%EC%A0%9C">tzw000008@gmail.com</a> 으로 요청해 주세요. 앱 버전과 아는 범위에서 초대 코드나 교환한 물건과 날짜·시간, 구매 관련 요청이면 구매 날짜를 알려 주세요. 본인과 기록을 안전하게 대조하기 위해 추가 정보를 요청할 수 있습니다. 인증 비밀 값, 구매 토큰, 카드 정보는 보내지 마세요. 찾거나 삭제할 수 있는 기록과 사기 방지·법령 등의 이유로 보관해야 하는 기록 및 이유를 안내합니다. 모든 기록의 즉시 삭제를 보장하지 않으며 앱을 삭제해도 서버 기록은 지워지지 않습니다. 문의로 받은 이메일 주소와 본문은 답변, 본인 확인 및 요청 처리에 사용합니다.</p>
-    <p>보호자도 같은 이메일 주소로 자녀의 정보 확인·삭제 및 향후 수집 중단을 요청할 수 있습니다.</p>
+    <p>보호자도 같은 이메일 주소로 자녀의 정보 확인 및 삭제를 요청할 수 있습니다. 앞으로 정보가 전송되지 않도록 하려면 앱을 삭제하세요. 서버에 남은 기록의 삭제는 같은 이메일 주소로 요청해 주세요.</p>
     <p>제공 대상 정책: <a href="https://policies.google.com/privacy">Google</a> / <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <p class="muted">Android 절 개정일: 2026년 12월 23일</p>
   </section>
@@ -804,11 +819,14 @@
       <li>Objetos ofrecidos y deseados, números, horas y estados de las ofertas, códigos de invitación de 8 dígitos y códigos de intercambio de 6 dígitos, sellos predefinidos y registros de uso, recepción y acciones. Otros usuarios ven las ofertas públicas; las que tienen código solo aparecen al buscar con ese código. No pedimos nombres, contactos ni texto libre.</li>
       <li>Con «Sorpréndeme» o «Cualquier sabor», también recibimos y guardamos la lista de objetos que tienes o has dejado en intercambio. Para evitar duplicados, enviamos la lista a la aplicación de quien encuentre tu oferta, aunque no se muestre en pantalla.</li>
       <li>Aunque no uses los intercambios ni marques objetos con ♡, la aplicación busca ofertas automáticamente mientras el Álbum de pegatinas esté abierto, como máximo una vez cada 45 segundos. Si marcas objetos con ♡, también busca al iniciar la aplicación o volver a ella. Cada búsqueda envía el valor de autenticación y las listas de objetos que puedes ofrecer y recibir. Estas listas de búsqueda no se guardan en la base de datos.</li>
-      <li>Si compartiste un código de invitación, esperas respuesta tras introducir uno o queda alguna recompensa recibida sin notificar, al iniciarse la aplicación envía tu valor de autenticación para comprobar automáticamente las recompensas por invitación y los sellos de agradecimiento. También comunica las recompensas recibidas que queden sin notificar.</li>
+      <li>Cuando empiezas a compartir un código de invitación, la app registra esa acción en tu dispositivo. Aunque abras el menú para compartir y canceles, la app hará una comprobación automática cada vez que vuelvas a iniciarla. También la hará si esperas el resultado de un código que has introducido o si aún no ha comunicado que has recibido alguna recompensa.</li>
+      <li>Para hacer esta comprobación, la app envía tu valor de autenticación al servidor una vez al iniciarse y consulta las recompensas por invitación y los sellos de agradecimiento. Si quedan recompensas por comunicar, indica si has recibido la recompensa por introducir un código y por cuántas personas invitadas has recibido recompensas. El informe también incluye tu valor de autenticación y un token de Google Play Integrity para verificar la app.</li>
     </ul>
+    <p>Al compartir un código de invitación, la app pasa un mensaje con el código y un enlace a Google Play a la aplicación que elijas en el menú para compartir de Android. Si el menú no se abre, la app intenta copiar el mensaje en el portapapeles. Si cierras el menú sin elegir una aplicación, no se envía ninguna invitación ni se copia el mensaje automáticamente.</p>
     <h3>Compras y restauración en Google Play</h3>
     <p>Las versiones con las compras desactivadas no permiten comprar ni restaurar compras. Lo siguiente se aplica cuando las compras están activadas.</p>
     <p>Google Play procesa los pagos; el desarrollador no recibe números de tarjeta ni el correo de tu cuenta de Google. Se envían al servidor el ID del producto, token de compra, valor de autenticación y prueba de integridad para verificar la compra con Google, que solo recibe el hash del valor de autenticación, no el valor original. La base de datos guarda el hash del token, el hash del titular actual, producto, estado y fechas. Las versiones que permiten transferir sets pueden cambiar el titular tras la verificación al restaurar o si Google Play indica que ya tienes el artículo al intentar comprarlo. Guardan el número de transferencias y el inicio del período para un límite de cinco en 30 días; no conservan un historial de titulares anteriores. No se guardan tokens originales de compra o integridad ni IDs de pedido en la base de datos del servidor.</p>
+    <p>Antes de cada compra comprobamos que la aplicación sea auténtica. Al abrir la aplicación o volver a ella, se comprueban automáticamente las compras que aún figuran en Google Play. Si hay alguna que procesar, la aplicación envía a nuestro servidor la misma información indicada arriba.</p>
     <h3>Play Integrity y conexiones</h3>
     <p>Usamos Google Play Integrity para comprobar la app en compras, intercambios e invitaciones. Google procesa un hash que vincula la solicitud, nombre del paquete, versión, firma, licencia de Google Play y atestación del dispositivo. Nuestro servidor verifica la prueba para evitar abusos y duplicados, no para rastrear personas o dispositivos. También consultamos la hora del servidor. Cloudflare trata información de conexión como la IP; las solicitudes solo de hora no llevan identificadores de intercambio o invitación.</p>
     <h3>Publicidad, consentimiento y menores</h3>
@@ -822,7 +840,7 @@
     <p>Según la configuración, Cloudflare puede conservar en sus registros las IP y cabeceras con la prueba de integridad hasta 7 días, y en las copias de recuperación los datos eliminados hasta 30 días.</p>
     <h3 id="android-es-deletion">Android: Solicitar acceso o eliminación</h3>
     <p>Para consultar o borrar datos Android del servidor, escribe a <a href="mailto:tzw000008@gmail.com?subject=SQUISH%20LAB%20Android%20eliminaci%C3%B3n%20de%20datos">tzw000008@gmail.com</a> con el asunto SQUISH LAB Android eliminación de datos. Indica la versión y, si los sabes, el código de invitación o los objetos intercambiados y la fecha y hora del intercambio; para compras, la fecha de compra. Podemos pedir más información para localizar los registros con seguridad. No envíes secretos de autenticación, tokens de compra ni datos de tarjeta. Explicaremos qué registros se pueden localizar o eliminar y cuáles deben conservarse por prevención de fraude, obligaciones legales u otros motivos. No se garantiza borrar inmediatamente todos los registros. Desinstalar no borra los registros del servidor. El correo y el mensaje recibidos se usan para responder, verificar y atender la solicitud.</p>
-    <p>Los padres o tutores pueden usar el mismo correo para solicitar el acceso a los datos de sus hijos, su eliminación o el cese de la recopilación futura.</p>
+    <p>Los padres o tutores también pueden solicitar el acceso a los datos de sus hijos o su eliminación por el mismo correo electrónico. Para detener futuros envíos de datos, desinstala la aplicación. Para solicitar la eliminación de los registros que quedan en el servidor, escribe a la misma dirección.</p>
     <p>Políticas de los destinatarios: <a href="https://policies.google.com/privacy">Google</a> / <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <p class="muted">Sección Android revisada: 23 de diciembre de 2026</p>
   </section>
@@ -940,11 +958,14 @@
       <li>Objets proposés et souhaités, numéros, heures et états des annonces, codes d’invitation à 8 chiffres et codes d’échange à 6 chiffres, tampons prédéfinis et relevés d’utilisation, de réception et d’actions. Les autres utilisateurs voient les annonces publiques ; seules les personnes cherchant avec le bon code voient les annonces protégées. Nous ne demandons ni nom, ni coordonnées, ni texte libre.</li>
       <li>Avec « Au choix » ou « Autre parfum OK », nous recevons et conservons aussi la liste des objets en votre possession ou déposés pour échange. Pour éviter les doublons, nous la transmettons à l’application de toute personne qui trouve l’annonce, sans l’afficher à l’écran.</li>
       <li>Même si vous n’utilisez pas les échanges et ne marquez aucun objet d’un ♡, l’application recherche automatiquement des annonces tant que l’Album d’autocollants est ouvert, au maximum une fois toutes les 45 secondes. Si vous marquez des objets d’un ♡, elle effectue aussi une recherche au lancement et quand vous y revenez. Chaque recherche transmet la valeur d’authentification et les listes des objets que vous pouvez proposer et recevoir. Ces listes de recherche ne sont pas conservées en base.</li>
-      <li>Si vous avez partagé un code d’invitation, si vous attendez une réponse après en avoir saisi un ou si le serveur n’a pas encore été informé de la réception d’une récompense, l’application envoie votre valeur d’authentification au démarrage pour vérifier automatiquement les récompenses d’invitation et les tampons de remerciement. Elle transmet aussi les confirmations de réception en attente.</li>
+      <li>Quand vous commencez à partager un code d’invitation, l’app enregistre cette action sur votre appareil. Même si vous ouvrez le menu de partage puis annulez, l’app effectuera une vérification automatique à chaque démarrage suivant. Elle le fait aussi si vous attendez le résultat de la saisie d’un code ou si elle n’a pas encore signalé la réception d’une récompense.</li>
+      <li>Pour cette vérification, l’app envoie votre valeur d’authentification au serveur une fois au démarrage afin de consulter les récompenses d’invitation et les tampons de remerciement. Si certaines récompenses reçues restent à signaler, elle indique si vous avez reçu la récompense pour la saisie d’un code et pour combien de personnes invitées vous avez reçu une récompense. Ce signalement comprend aussi votre valeur d’authentification et un jeton Google Play Integrity permettant de vérifier l’app.</li>
     </ul>
+    <p>Quand vous partagez un code d’invitation, l’app transmet un message contenant le code et un lien Google Play à l’application choisie dans le menu de partage Android. Si ce menu ne s’ouvre pas, l’app tente de copier le message dans le presse-papiers. Si vous fermez le menu sans choisir d’application, aucune invitation n’est envoyée et le message n’est pas copié automatiquement.</p>
     <h3>Achats Google Play et restauration</h3>
     <p>Les versions où les achats sont désactivés ne permettent ni achat ni restauration. Les précisions suivantes concernent les versions où les achats sont activés.</p>
     <p>Google Play traite les paiements ; le développeur ne reçoit ni numéro de carte ni adresse e-mail du compte Google. Identifiant produit, jeton d’achat, valeur d’authentification et preuve d’intégrité sont envoyés au serveur pour vérifier l’achat auprès de Google, qui ne reçoit que le hachage de la valeur d’authentification et non la valeur elle-même. La base conserve le hachage du jeton, celui du propriétaire actuel, le produit, l’état et les dates. Les versions permettant le transfert de sets peuvent changer le propriétaire après vérification lors d’une restauration ou si Google Play signale que l’objet est déjà acquis lors d’une tentative d’achat. Elles enregistrent le nombre de transferts et le début de la période pour une limite de cinq en 30 jours ; l’historique des anciens propriétaires n’est pas conservé. La base serveur ne conserve pas les jetons d’achat ou d’intégrité bruts ni les numéros de commande.</p>
+    <p>Avant chaque achat, nous vérifions que l’application est authentique. Au démarrage et au retour dans l’application, celle-ci vérifie automatiquement les achats qui figurent encore dans Google Play. Si un achat doit être traité, elle envoie à notre serveur les mêmes informations que celles décrites ci-dessus.</p>
     <h3>Play Integrity et connexions</h3>
     <p>Nous utilisons Google Play Integrity pour vérifier l’app lors des achats, échanges et invitations. Google traite un hachage liant la requête, le nom du package, la version, la signature, la licence Google Play et l’attestation de l’appareil. Notre serveur vérifie la preuve pour prévenir abus et doublons, sans suivre les personnes ou appareils. Nous demandons aussi l’heure du serveur. Cloudflare traite notamment l’adresse IP ; les requêtes portant uniquement sur l’heure ne contiennent pas les identifiants d’échange ou d’invitation.</p>
     <h3>Publicité, consentement et enfants</h3>
@@ -956,9 +977,9 @@
     <h3>Conservation et destinataires</h3>
     <p>Les annonces expirent après 14 jours. Celles annulées ou expirées sont supprimées progressivement 30 jours après mise à jour de leur état. Les échanges terminés (identifiants de sauvegarde et listes d’objets jointes aux annonces compris), les décomptes quotidiens d’annonces, d’échanges et de tentatives de saisie de codes d’invitation, les invitations, réceptions, achats, remboursements et nombres et dates de transferts n’ont actuellement pas d’échéance fixe de suppression automatique ; ils servent au rapprochement des résultats et à la prévention des abus. Les hachages contre la réutilisation des preuves expirent après environ 150 secondes puis sont supprimés lors d’un traitement ultérieur. Les données Google de publicité, consentement, achat et Integrity et les connexions Cloudflare suivent leurs politiques et durées respectives. Les principaux destinataires sont Google et Cloudflare, les applications des personnes qui trouvent les annonces et les services de partage choisis.</p>
     <p>Selon les réglages, Cloudflare peut conserver les adresses IP et les en-têtes contenant la preuve d’intégrité dans ses journaux jusqu’à 7 jours, et les données supprimées dans ses copies de récupération jusqu’à 30 jours.</p>
-    <h3 id="android-fr-deletion">Android: Demander l’accès ou la suppression</h3>
+    <h3 id="android-fr-deletion">Android : Demander l’accès ou la suppression</h3>
     <p>Pour consulter ou supprimer des données Android sur le serveur, écrivez à <a href="mailto:tzw000008@gmail.com?subject=SQUISH%20LAB%20Android%20suppression%20de%20donn%C3%A9es">tzw000008@gmail.com</a> avec l’objet SQUISH LAB Android suppression de données. Indiquez la version et, si possible, le code d’invitation ou les objets échangés ainsi que la date et l’heure de l’échange ; pour un achat, sa date. Nous pouvons demander des informations complémentaires pour rapprocher les enregistrements en sécurité. N’envoyez ni secret d’authentification, ni jeton d’achat, ni données de carte. Nous indiquons les enregistrements identifiables et supprimables, ainsi que ceux à conserver pour prévenir la fraude, respecter la loi ou des motifs similaires. La suppression immédiate de tous les enregistrements n’est pas garantie. Désinstaller ne supprime pas les données serveur. L’adresse e-mail et le message reçus servent à répondre, vérifier et traiter la demande.</p>
-    <p>Les parents ou responsables légaux peuvent demander à la même adresse de consulter ou de supprimer les données de leur enfant ou de mettre fin à leur collecte.</p>
+    <p>Les parents ou responsables légaux peuvent aussi demander à la même adresse e-mail de consulter ou de supprimer les données de leur enfant. Pour arrêter les envois de données, désinstallez l’application. Pour demander la suppression des données restant sur le serveur, écrivez à la même adresse.</p>
     <p>Politiques des destinataires : <a href="https://policies.google.com/privacy">Google</a> / <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <p class="muted">Section Android révisée le 23 décembre 2026</p>
   </section>
@@ -1076,11 +1097,14 @@
       <li>Angebotene und gewünschte Gegenstände, Angebotsnummern, Zeiten und Status, 8-stellige Einladungscodes und 6-stellige Tauschcodes aus Ziffern, vorgegebene Stempel sowie Nutzungs-, Empfangs- und Aktionsdaten. Öffentliche Angebote sehen andere Nutzer, Angebote mit Code nur Personen, die mit diesem Code suchen. Wir verlangen keine Namen, Kontaktdaten oder Freitexte.</li>
       <li>Bei „Egal“ oder „Andere Sorte OK“ erhalten und speichern wir auch eine Liste der Gegenstände, die du besitzt oder zum Tausch hinterlegt hast. Um doppelte Gegenstände zu vermeiden, senden wir diese Liste auch an die App aller Personen, die dein Angebot finden. Auf dem Bildschirm erscheint sie nicht.</li>
       <li>Auch wenn du nicht tauschst und nichts mit ♡ markiert hast, sucht die App bei geöffnetem Stickeralbum automatisch nach Angeboten, höchstens einmal alle 45 Sekunden. Hast du Gegenstände mit ♡ markiert, sucht sie auch beim Start und bei der Rückkehr in die App. Bei jeder Suche übermittelt sie den Authentifizierungswert und die Listen der Gegenstände, die du anbieten und erhalten kannst. Diese Suchlisten werden nicht in der Datenbank gespeichert.</li>
-      <li>Wenn du einen Einladungscode geteilt hast, nach der Eingabe auf eine Antwort wartest oder der Erhalt einer Belohnung noch nicht gemeldet wurde, sendet die App beim Start deinen Authentifizierungswert, um automatisch Einladungsbelohnungen und Dankesstempel zu prüfen. Sie meldet auch den bisher nicht gemeldeten Erhalt von Belohnungen.</li>
+      <li>Wenn du anfängst, einen Einladungscode zu teilen, speichert die App diesen Vorgang auf deinem Gerät. Selbst wenn du das Teilen-Menü nur öffnest und dann abbrichst, prüft die App bei jedem weiteren Start automatisch, ob es Neues gibt. Das gilt auch, wenn du nach der Eingabe eines Codes noch auf das Ergebnis wartest oder die App den Erhalt einer Belohnung noch nicht gemeldet hat.</li>
+      <li>Dazu sendet die App beim Start einmal deinen Authentifizierungswert an den Server und fragt Einladungsbelohnungen und Dankesstempel ab. Stehen noch Meldungen aus, gibt sie an, ob du die Belohnung für die Codeeingabe erhalten hast und für wie viele eingeladene Personen du bereits belohnt wurdest. Die Meldung enthält außerdem deinen Authentifizierungswert und ein Google Play Integrity-Token zur Prüfung der App.</li>
     </ul>
+    <p>Wenn du einen Einladungscode teilst, übergibt die App einen Text mit dem Code und einem Link zu Google Play an die App, die du im Teilen-Menü von Android auswählst. Lässt sich das Menü nicht öffnen, versucht die App, den Text in die Zwischenablage zu kopieren. Wenn du das Menü schließt, ohne eine App auszuwählen, wird keine Einladung verschickt und der Text wird nicht automatisch kopiert.</p>
     <h3>Google-Play-Käufe und Wiederherstellung</h3>
     <p>Bei deaktivierter Kauffunktion sind weder Käufe noch deren Wiederherstellung möglich. Die folgenden Angaben gelten bei aktivierter Kauffunktion.</p>
     <p>Google Play verarbeitet Zahlungen; der Entwickler erhält weder Kartennummern noch die E-Mail-Adresse des Google-Kontos. Produkt-ID, Kauftoken, Authentifizierungswert und Integritätsnachweis werden an unseren Server gesendet, der den Kauf bei Google prüft. Vom Authentifizierungswert erhält Google nur einen Hash, nicht den ursprünglichen Wert. Die Datenbank speichert den Token-Hash, den Hash des aktuellen Besitzers, Produkt, Status und Zeiten. Versionen mit Set-Übertragung können den Besitzer nach Prüfung bei der Wiederherstellung ändern oder wenn Google Play bei einem Kaufversuch meldet, dass du den Artikel schon besitzt. Sie speichern Anzahl und Beginn des Zählzeitraums für höchstens fünf Übertragungen in 30 Tagen; frühere Besitzer werden nicht als Verlauf gespeichert. Rohe Kauf- und Integritätstoken sowie Bestellnummern werden nicht in unserer Serverdatenbank gespeichert.</p>
+    <p>Vor einem Kauf prüfen wir, ob die App echt ist. Beim Start und bei der Rückkehr zur App prüft sie automatisch, welche Käufe noch bei Google Play aufgeführt sind. Muss ein Kauf bearbeitet werden, sendet die App die oben beschriebenen Informationen an unseren Server.</p>
     <h3>Play Integrity und Verbindungen</h3>
     <p>Wir nutzen Google Play Integrity zur App-Prüfung bei Käufen, Tausch und Einladungen. Google verarbeitet einen die Anfrage bindenden Hash, Paketname, Version, Signatur, Google-Play-Lizenzstatus und Geräteattestierung. Unser Server prüft den Nachweis gegen Missbrauch und doppelte Verarbeitung, nicht zur Verfolgung von Personen oder Geräten. Außerdem fragen wir die Serverzeit ab. Cloudflare verarbeitet Verbindungsdaten wie IP-Adressen; reine Zeitanfragen enthalten keine Tausch- oder Einladungskennungen.</p>
     <h3>Werbung, Einwilligung und Kinder</h3>
@@ -1094,7 +1118,7 @@
     <p>Je nach Einstellung kann Cloudflare IP-Adressen und Anfrageheader mit Integritätsnachweis bis zu 7 Tage in Protokollen und gelöschte Daten bis zu 30 Tage in Sicherungen aufbewahren.</p>
     <h3 id="android-de-deletion">Android: Auskunft oder Löschung anfordern</h3>
     <p>Für Auskunft oder Löschung von Android-Serverdaten schreib an <a href="mailto:tzw000008@gmail.com?subject=SQUISH%20LAB%20Android%20Datenl%C3%B6schung">tzw000008@gmail.com</a> mit dem Betreff SQUISH LAB Android Datenlöschung. Nenne die App-Version und, soweit bekannt, den Einladungscode oder die getauschten Gegenstände mit Datum und Uhrzeit des Tauschs; bei Käufen auch das Kaufdatum. Zur sicheren Zuordnung können wir weitere Angaben erbitten. Sende keine Authentifizierungsgeheimnisse, Kauftoken oder Kartendaten. Wir erläutern, welche Daten auffindbar und löschbar sind und welche aus Betrugspräventions-, rechtlichen oder ähnlichen Gründen aufbewahrt werden müssen. Sofortige Löschung aller Daten wird nicht garantiert. Deinstallation löscht keine Serverdaten. Empfangene E-Mail-Adressen und Nachrichten werden zur Antwort, Prüfung und Bearbeitung der Anfrage verwendet.</p>
-    <p>Eltern und Erziehungsberechtigte können über dieselbe E-Mail-Adresse Auskunft über die Daten ihres Kindes, deren Löschung oder einen Stopp der weiteren Erhebung beantragen.</p>
+    <p>Eltern und Erziehungsberechtigte können über dieselbe E-Mail-Adresse auch Auskunft über die Daten ihres Kindes oder deren Löschung beantragen. Um weitere Datenübertragungen zu stoppen, deinstalliere die App. Um die Löschung der auf dem Server verbliebenen Daten zu beantragen, schreibe an dieselbe Adresse.</p>
     <p>Richtlinien der Empfänger: <a href="https://policies.google.com/privacy">Google</a> / <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <p class="muted">Android-Abschnitt überarbeitet am 23. Dezember 2026</p>
   </section>
@@ -1212,11 +1236,14 @@
       <li>Itens oferecidos e desejados, números, horários e estados das ofertas, códigos de convite de 8 dígitos e códigos de troca de 6 dígitos, carimbos predefinidos e registros de uso, recebimento e ações. Outros usuários veem ofertas públicas; as ofertas com código só aparecem para quem pesquisar com o mesmo código. Não pedimos nomes, contatos nem texto livre.</li>
       <li>Nas ofertas com “Qualquer um” ou “Outro sabor OK”, também recebemos e guardamos a lista dos itens que você tem ou deixou para troca. Para evitar duplicatas, enviamos essa lista ao app de quem encontrar a oferta, sem exibi-la na tela.</li>
       <li>Mesmo que você não faça trocas nem marque itens com ♡, o app busca ofertas automaticamente enquanto o Álbum de adesivos está aberto, no máximo uma vez a cada 45 segundos. Se você marcar itens com ♡, ele também busca ao iniciar ou quando você volta ao app. A cada busca, envia o valor de autenticação e as listas de itens que você pode oferecer e receber. Essas listas de busca não são salvas no banco de dados.</li>
-      <li>Se você compartilhou um código de convite, aguarda uma resposta após inserir um código ou recebeu recompensas ainda não informadas ao servidor, o app envia seu valor de autenticação ao iniciar para verificar automaticamente as recompensas de convite e os carimbos de agradecimento. Também informa os recebimentos que ainda não foram comunicados.</li>
+      <li>Quando você começa a compartilhar um código de convite, o app registra essa ação no dispositivo. Mesmo que você apenas abra o menu de compartilhamento e cancele, o app fará uma verificação automática sempre que for iniciado novamente. Isso também acontece se você estiver aguardando o resultado de um código que digitou ou se o app ainda não tiver informado o recebimento de alguma recompensa.</li>
+      <li>Para fazer essa verificação, o app envia seu valor de autenticação ao servidor uma vez ao iniciar e consulta as recompensas de convite e os carimbos de agradecimento. Se houver recompensas recebidas ainda não informadas, o app indica se você recebeu a recompensa por digitar um código e por quantas pessoas convidadas você já recebeu recompensas. O aviso também inclui seu valor de autenticação e um token do Google Play Integrity para verificar o app.</li>
     </ul>
+    <p>Ao compartilhar um código de convite, o app envia um texto com o código e um link do Google Play ao aplicativo que você escolhe no menu de compartilhamento do Android. Se o menu não abrir, o app tenta copiar o texto para a área de transferência. Se você fechar o menu sem escolher um aplicativo, nenhum convite será enviado e o texto não será copiado automaticamente.</p>
     <h3>Compras e restauração no Google Play</h3>
     <p>Nas versões com compras desativadas, não é possível comprar nem restaurar compras. O texto a seguir vale quando as compras estão ativadas.</p>
     <p>O Google Play processa os pagamentos; o desenvolvedor não recebe números de cartão nem o e-mail da conta Google. ID do produto, token de compra, valor de autenticação e prova de integridade são enviados ao servidor para verificar a compra com o Google, que recebe apenas o hash do valor de autenticação, não o valor original. O banco armazena o hash do token, o hash do titular atual, produto, estado e datas. Versões que permitem transferir kits podem mudar o titular após a verificação ao restaurar ou quando o Google Play informar que você já tem o item ao tentar comprá-lo. Elas guardam a quantidade de transferências e o início da contagem para o limite de cinco em 30 dias; não conservam histórico de titulares anteriores. Tokens originais de compra ou integridade e IDs de pedidos não são guardados no banco do servidor.</p>
+    <p>Antes da compra, verificamos se o app é autêntico. Ao iniciar o app ou voltar a ele, o app verifica automaticamente as compras que ainda constam no Google Play. Se houver alguma compra a processar, o app envia ao nosso servidor as mesmas informações descritas acima.</p>
     <h3>Play Integrity e conexões</h3>
     <p>Usamos o Google Play Integrity para verificar o app em compras, trocas e convites. O Google processa um hash que vincula a solicitação, nome do pacote, versão, assinatura, licença do Google Play e atestação do aparelho. Nosso servidor verifica a prova para prevenir abuso e processamento duplicado, não para rastrear pessoas ou aparelhos. Também consultamos a hora do servidor. A Cloudflare trata dados de conexão como o IP; solicitações apenas de horário não incluem identificadores de troca ou convite.</p>
     <h3>Anúncios, consentimento e crianças</h3>
@@ -1230,7 +1257,7 @@
     <p>Conforme a configuração, a Cloudflare pode manter os IPs e cabeçalhos com a prova de integridade nos logs por até 7 dias e registros excluídos nas cópias de recuperação por até 30 dias.</p>
     <h3 id="android-pt-deletion">Android: Como solicitar acesso ou exclusão</h3>
     <p>Para consultar ou excluir dados Android do servidor, escreva a <a href="mailto:tzw000008@gmail.com?subject=SQUISH%20LAB%20Android%20exclus%C3%A3o%20de%20dados">tzw000008@gmail.com</a> com o assunto SQUISH LAB Android exclusão de dados. Informe a versão e, se souber, o código de convite ou os itens trocados e a data e a hora da troca; para compras, a data da compra. Podemos pedir informações adicionais para localizar os registros com segurança. Não envie segredos de autenticação, tokens de compra ou dados de cartão. Explicamos quais registros podem ser localizados e excluídos e quais precisam ser retidos por prevenção de fraude, exigências legais ou motivos semelhantes. A exclusão imediata de todos os registros não é garantida. Desinstalar não apaga os registros do servidor. O endereço de e-mail e a mensagem recebidos são usados para responder, verificar e atender à solicitação.</p>
-    <p>Pais ou responsáveis podem usar o mesmo e-mail para pedir acesso aos dados da criança, sua exclusão ou a interrupção de novas coletas.</p>
+    <p>Pais ou responsáveis também podem usar o mesmo e-mail para solicitar acesso aos dados da criança ou a exclusão desses dados. Para interromper novos envios de dados, desinstale o app. Para pedir a exclusão dos registros que permanecem no servidor, escreva para o mesmo endereço.</p>
     <p>Políticas dos destinatários: <a href="https://policies.google.com/privacy">Google</a> / <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <p class="muted">Seção Android revisada: 23 de dezembro de 2026</p>
   </section>
